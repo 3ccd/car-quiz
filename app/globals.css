@@ -178,6 +178,34 @@ button.toggle[aria-pressed="true"] {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.45s ease;
+}
+
+.hint-bar {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.hint-rate {
+  background: rgba(0, 0, 0, 0.65);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint-btn {
+  background: rgba(15, 17, 21, 0.8);
+  border-color: rgba(255, 255, 255, 0.25);
+  padding: 8px 12px;
+  font-size: 0.88rem;
 }
 
 .credit {

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { loadCars } from "./cars";
-import { backToLobby, initialState, startGame, submitAnswer, tick, updateSelection } from "./game";
+import { addTeamHint, backToLobby, initialState, startGame, submitAnswer, tick, updateSelection } from "./game";
 import { getSupabase } from "./supabase";
 import { MAX_PLAYERS, QUESTION_MS, type Answer, type GameState, type Mode, type Player } from "./types";
 
@@ -13,6 +13,7 @@ export const SOLO_CODE = "solo";
 
 type StatePayload = { state: Omit<GameState, "deadline">; remainingMs: number };
 type AnswerPayload = { playerId: string; answer: Answer };
+type HintPayload = { playerId: string };
 type SelectPayload = { playerId: string; maker: string | null; model: string | null };
 
 function getPlayerId(): string {
@@ -132,6 +133,10 @@ export function useRoom(code: string, name: string) {
         const p = payload as AnswerPayload;
         commit(submitAnswer(gameRef.current, p.playerId, p.answer));
       })
+      .on("broadcast", { event: "hint" }, ({ payload }) => {
+        if (!isHostRef.current) return;
+        commit(addTeamHint(gameRef.current, (payload as HintPayload).playerId));
+      })
       .on("broadcast", { event: "select" }, ({ payload }) => {
         if (!isHostRef.current) return;
         const p = payload as SelectPayload;
@@ -192,11 +197,11 @@ export function useRoom(code: string, name: string) {
   );
 
   const answer = useCallback(
-    (maker: string | null, model: string | null) => {
+    (maker: string | null, model: string | null, hints: number) => {
       if (!me) return;
       const g = gameRef.current;
       const elapsedMs = Math.min(QUESTION_MS, Math.max(0, QUESTION_MS - (g.deadline - Date.now())));
-      const a: Answer = { maker, model, elapsedMs };
+      const a: Answer = { maker, model, elapsedMs, hints };
       if (isHostRef.current) commit(submitAnswer(g, me.id, a));
       else
         void channelRef.current?.send({
@@ -222,9 +227,21 @@ export function useRoom(code: string, name: string) {
     [me, commit],
   );
 
+  /** 協力モードのヒント。チーム全員の写真が縮小される */
+  const teamHint = useCallback(() => {
+    if (!me || gameRef.current.mode !== "coop") return;
+    if (isHostRef.current) commit(addTeamHint(gameRef.current, me.id));
+    else
+      void channelRef.current?.send({
+        type: "broadcast",
+        event: "hint",
+        payload: { playerId: me.id } satisfies HintPayload,
+      });
+  }, [me, commit]);
+
   const toLobby = useCallback(() => {
     if (isHostRef.current) commit(backToLobby(gameRef.current));
   }, [commit]);
 
-  return { status, error, me, players, isHost, game, start, answer, select, toLobby };
+  return { status, error, me, players, isHost, game, start, answer, select, teamHint, toLobby };
 }

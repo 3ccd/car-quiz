@@ -1,4 +1,6 @@
 import {
+  HINT_MULTIPLIERS,
+  MAX_HINTS,
   QUESTION_MS,
   REVEAL_MS,
   type Answer,
@@ -46,6 +48,9 @@ export function makeQuestions(cars: Car[], rounds: number): Question[] {
         car,
         makerChoices: pickChoices(car.maker, [], makers),
         modelChoices: pickChoices(car.model, sameMaker.slice(0, 2), otherModels),
+        // 車は写真の中央付近に写っていることが多いので、その範囲から拡大位置を選ぶ
+        focusX: 0.25 + Math.random() * 0.5,
+        focusY: 0.35 + Math.random() * 0.3,
       };
     });
 }
@@ -63,6 +68,7 @@ export function initialState(): GameState {
     results: {},
     scores: {},
     coopBonus: 0,
+    teamHints: 0,
     deadline: 0,
     version: 0,
   };
@@ -89,18 +95,32 @@ export function startGame(
 export function scoreAnswer(q: Question, a: Answer | undefined, mode: Mode): RoundResult {
   const makerOk = !!a && a.maker === q.car.maker;
   const modelOk = !!a && a.model === q.car.model;
+  const hints = clampHints(a?.hints ?? 0);
   let points = (makerOk ? MAKER_POINTS : 0) + (modelOk ? MODEL_POINTS : 0);
   if (mode === "versus" && makerOk && modelOk && a) {
     const remain = Math.max(0, QUESTION_MS - a.elapsedMs);
     points += Math.round((SPEED_BONUS_MAX * remain) / QUESTION_MS);
   }
-  return { makerOk, modelOk, points };
+  return { makerOk, modelOk, hints, points: Math.round(points * HINT_MULTIPLIERS[hints]) };
+}
+
+export function clampHints(n: number): number {
+  return Math.min(MAX_HINTS, Math.max(0, Math.floor(Number.isFinite(n) ? n : 0)));
 }
 
 export function submitAnswer(s: GameState, playerId: string, answer: Answer): GameState {
   if (s.phase !== "question" || s.answers[playerId]) return s;
   if (!s.participants.some((p) => p.id === playerId)) return s;
-  return { ...s, answers: { ...s.answers, [playerId]: answer }, version: s.version + 1 };
+  // 協力モードでは、回答した時点のチームのヒント回数で採点する
+  const a = { ...answer, hints: s.mode === "coop" ? s.teamHints : clampHints(answer.hints) };
+  return { ...s, answers: { ...s.answers, [playerId]: a }, version: s.version + 1 };
+}
+
+/** 協力モードで、だれかがヒントを使ったときにチーム全員の写真を1段階縮小する */
+export function addTeamHint(s: GameState, playerId: string): GameState {
+  if (s.phase !== "question" || s.mode !== "coop" || s.teamHints >= MAX_HINTS) return s;
+  if (!s.participants.some((p) => p.id === playerId)) return s;
+  return { ...s, teamHints: s.teamHints + 1, version: s.version + 1 };
 }
 
 export function updateSelection(
@@ -157,6 +177,7 @@ export function tick(s: GameState, now: number, activeIds: Set<string>): GameSta
       answers: {},
       selections: {},
       results: {},
+      teamHints: 0,
       deadline: now + QUESTION_MS,
       version: s.version + 1,
     };
