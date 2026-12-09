@@ -5,6 +5,8 @@
 // 横長の写真を検索して1枚選びます。選ばれた写真が不適切なときは、car-list.json の該当行に
 //   "file": "File:写真のファイル名.jpg"
 // を足して再実行すると、その写真に固定できます。候補は data/candidates.json に書き出します。
+// "match" を書くと、写真のタイトルに含まれていなければならない語を指定できます(省略時は query と同じ)。
+// 社内プロキシなどを通す場合は NODE_USE_ENV_PROXY=1 を付けて実行してください。
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -16,7 +18,8 @@ const USER_AGENT = "car-quiz-seed-script/0.1 (educational quiz game)";
 const THUMB_WIDTH = 1280;
 
 const BAD_WORDS =
-  /interior|engine|dashboard|cockpit|logo|badge|emblem|wheel|rim|seat|trunk|boot|motor|detail|steering|tail ?light|headlight|key|model car|toy|scale|lego|diecast|crash|wreck|police|taxi|rally|race|racing|drawing|brochure|advert|patent/i;
+  /interior|innenraum|engine|motorraum|dashboard|armaturenbrett|cockpit|logo|badge|emblem|wheel|felge|seat|trunk|kofferraum|detail|steering|lenkrad|light|leuchte|licht|rear|heck|back|concept|vision|prototyp|study|safety car|model car|modell|toy|scale|lego|diecast|crash|wreck|accident|police|polizei|taxi|rally|race|racing|t16|drawing|brochure|advert|patent|stamp|museum/i;
+const FRONT_WORDS = /front|frontansicht|vorne|3\/4|three.quarter/i;
 const LICENSE_OK = /^(cc[ -]by(-sa)?( \d(\.\d)?)?|cc0|public domain|pd)/i;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -42,11 +45,23 @@ function slug(s) {
 
 async function api(params) {
   const url = `${API}?${new URLSearchParams({ format: "json", formatversion: "2", origin: "*", ...params })}`;
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 6; attempt++) {
     const res = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
-    if (res.ok) return res.json();
+    if (res.ok) {
+      const data = await res.json();
+      // APIは混雑時にも200で error を返すことがある
+      if (data.error) {
+        if (/ratelimit|maxlag|toomany/i.test(data.error.code ?? "")) {
+          await sleep(5000 * (attempt + 1));
+          continue;
+        }
+        throw new Error(`API error ${data.error.code}: ${data.error.info}`);
+      }
+      return data;
+    }
     if (res.status === 429 || res.status >= 500) {
-      await sleep(2000 * (attempt + 1));
+      const retryAfter = Number(res.headers.get("retry-after")) || 0;
+      await sleep(Math.max(retryAfter * 1000, 5000 * (attempt + 1)));
       continue;
     }
     throw new Error(`HTTP ${res.status} ${url}`);
@@ -89,12 +104,21 @@ function isUsable(c) {
   return !BAD_WORDS.test(c.title);
 }
 
-function score(c, query) {
-  const tokens = query.toLowerCase().split(/\s+/);
-  const title = c.title.toLowerCase();
-  const hits = tokens.filter((t) => title.includes(t)).length;
-  // 検索順位を基本に、タイトルに車名がそろっていれば加点
-  return hits * 10 - c.index;
+function escapeRe(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** タイトルに車名の語がすべて、単語として含まれているか(例: "86" は "1986" に一致させない) */
+function titleMatches(title, match) {
+  const t = title.replace(/^File:/, "").replace(/[_]/g, " ");
+  return match
+    .split(/\s+/)
+    .every((w) => new RegExp(`(^|[^a-z0-9])${escapeRe(w)}([^a-z0-9]|$)`, "i").test(t));
+}
+
+function score(c) {
+  // 検索順位を基本に、前から撮った写真を優先する
+  return (FRONT_WORDS.test(c.title) ? 15 : 0) - c.index;
 }
 
 async function findImage(entry) {
@@ -108,14 +132,15 @@ async function findImage(entry) {
     generator: "search",
     gsrsearch: `${entry.query} filetype:bitmap`,
     gsrnamespace: "6",
-    gsrlimit: "30",
+    gsrlimit: "50",
     ...IMAGEINFO,
   });
   const pages = data.query?.pages ?? [];
   const candidates = pages
     .map(toCandidate)
     .filter(isUsable)
-    .sort((a, b) => score(b, entry.query) - score(a, entry.query));
+    .filter((c) => titleMatches(c.title, entry.match ?? entry.query))
+    .sort((a, b) => score(b) - score(a));
   return { chosen: candidates[0] ?? null, candidates: candidates.slice(0, 5) };
 }
 
@@ -151,9 +176,13 @@ async function main() {
       missing.push(entry.query);
       console.warn(`✗ ${entry.maker} ${entry.model}: ${e.message}`);
     }
-    await sleep(300);
+    await sleep(1200);
   }
 
+  if (cars.length === 0) {
+    console.error("\n1台も取得できなかったため、既存のデータは変更しません。ネットワーク接続を確認してください。");
+    process.exit(1);
+  }
   await mkdir(join(root, "data"), { recursive: true });
   if (only) {
     // 1車種だけ取り直したときは、既存のデータの該当行だけを置き換える
