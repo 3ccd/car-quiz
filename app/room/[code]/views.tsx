@@ -2,7 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { COOP_ALL_CORRECT_BONUS, maxScorePerRound, teamScore } from "@/lib/game";
-import { MAX_PLAYERS, QUESTION_MS, type GameState, type Mode, type Player } from "@/lib/types";
+import {
+  HINT_MULTIPLIERS,
+  MAX_HINTS,
+  MAX_PLAYERS,
+  QUESTION_MS,
+  ZOOM_LEVELS,
+  type GameState,
+  type Mode,
+  type Player,
+} from "@/lib/types";
 import { SOLO_CODE, type useRoom } from "@/lib/useRoom";
 
 type Room = ReturnType<typeof useRoom>;
@@ -93,10 +102,13 @@ export function Lobby({ room, code }: { room: Room; code: string }) {
                 <p className="muted small">
                   {mode === "versus"
                     ? "個人戦。早く正解するほどボーナス点が入ります。"
-                    : "チーム戦。仲間の選択が見えます。全員正解でボーナス。"}
+                    : "チーム戦。仲間の選択が見えます。ヒントはチームで共有され、だれかが使うと全員の写真が縮小されます。全員正解でボーナス。"}
                 </p>
               </>
             )}
+            <p className="muted small">
+              写真は拡大した状態で出題されます。ヒントを使うと縮小されますが、得点は 100% → 75% → 50% → 30% と下がります。
+            </p>
             <div className="label">問題数</div>
             <div className="row">
               {ROUND_OPTIONS.map((n) => (
@@ -135,6 +147,7 @@ export function QuestionView({ room }: { room: Room }) {
   const now = useNow();
   const [maker, setMaker] = useState<string | null>(null);
   const [model, setModel] = useState<string | null>(null);
+  const [soloHints, setSoloHints] = useState(0);
 
   // 次の問題の写真を先に読み込んでおく
   useEffect(() => {
@@ -150,6 +163,12 @@ export function QuestionView({ room }: { room: Room }) {
   const locked = revealed || !!myAnswer || !isParticipant;
   const remain = Math.max(0, game.deadline - now);
   const coop = game.mode === "coop";
+  // 協力モードではヒントをチームで共有する
+  const hints = coop ? game.teamHints ?? 0 : soloHints;
+  const applyHint = () => (coop ? room.teamHint() : setSoloHints((h) => Math.min(MAX_HINTS, h + 1)));
+  // 答え合わせ中と観戦中は全体を見せる
+  const zoom = revealed || !isParticipant ? 1 : ZOOM_LEVELS[hints];
+  const canHint = !locked && hints < MAX_HINTS;
 
   const choose = (kind: "maker" | "model", value: string) => {
     if (locked) return;
@@ -225,7 +244,24 @@ export function QuestionView({ room }: { room: Room }) {
 
       <div className="photo">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={q.car.imageUrl} alt="出題中の車の写真" />
+        <img
+          src={q.car.imageUrl}
+          alt="出題中の車の写真"
+          style={{
+            transform: `scale(${zoom})`,
+            transformOrigin: `${(q.focusX ?? 0.5) * 100}% ${(q.focusY ?? 0.5) * 100}%`,
+          }}
+        />
+        {!revealed && isParticipant && (
+          <div className="hint-bar">
+            <span className="hint-rate">得点 {Math.round(HINT_MULTIPLIERS[hints] * 100)}%</span>
+            <button className="hint-btn" disabled={!canHint} onClick={applyHint}>
+              {hints < MAX_HINTS
+                ? `🔍 ヒント:縮小する(→${Math.round(HINT_MULTIPLIERS[hints + 1] * 100)}%)`
+                : "全体を表示中"}
+            </button>
+          </div>
+        )}
       </div>
       {revealed && <Credit q={q} />}
 
@@ -245,7 +281,7 @@ export function QuestionView({ room }: { room: Room }) {
 
       {!revealed && isParticipant && (
         <div style={{ marginTop: 16 }} className="row">
-          <button className="primary" disabled={!!myAnswer || !maker || !model} onClick={() => room.answer(maker, model)}>
+          <button className="primary" disabled={!!myAnswer || !maker || !model} onClick={() => room.answer(maker, model, hints)}>
             {myAnswer ? "回答しました" : "回答する"}
           </button>
           {myAnswer && <span className="muted small">ほかの人の回答を待っています…</span>}
@@ -328,6 +364,7 @@ function Scoreboard({
                   <>
                     <span className={`badge ${r.makerOk ? "ok" : "ng"}`}>メーカー</span>{" "}
                     <span className={`badge ${r.modelOk ? "ok" : "ng"}`}>車名</span>{" "}
+                    {r.hints > 0 && <span className="tag">ヒント{r.hints}</span>}{" "}
                     <span className="delta">+{r.points}</span>
                   </>
                 )}
