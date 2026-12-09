@@ -9,6 +9,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "cars:fetch": "node scripts/fetch-wikimedia.mjs",
+    "cars:sql": "node scripts/make-seed-sql.mjs",
     "cars:seed": "node --env-file-if-exists=.env.local scripts/seed-supabase.mjs",
     "cars:add": "node --env-file-if-exists=.env.local scripts/add-car.mjs"
   },
