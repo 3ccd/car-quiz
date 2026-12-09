@@ -5,6 +5,7 @@
 // 横長の写真を検索して1枚選びます。選ばれた写真が不適切なときは、car-list.json の該当行に
 //   "file": "File:写真のファイル名.jpg"
 // を足して再実行すると、その写真に固定できます。候補は data/candidates.json に書き出します。
+// "exclude" に正規表現を書くと、タイトルにそれを含む写真を除外します(例: 派生車種)。
 // "match" を書くと、写真のタイトルに含まれていなければならない語を指定できます(省略時は query と同じ)。
 // 社内プロキシなどを通す場合は NODE_USE_ENV_PROXY=1 を付けて実行してください。
 
@@ -18,7 +19,7 @@ const USER_AGENT = "car-quiz-seed-script/0.1 (educational quiz game)";
 const THUMB_WIDTH = 1280;
 
 const BAD_WORDS =
-  /interior|innenraum|engine|motorraum|dashboard|armaturenbrett|cockpit|logo|badge|emblem|wheel|felge|seat|trunk|kofferraum|detail|steering|lenkrad|light|leuchte|licht|rear|heck|back|concept|vision|prototyp|study|safety car|model car|modell|toy|scale|lego|diecast|crash|wreck|accident|police|polizei|taxi|rally|race|racing|t16|drawing|brochure|advert|patent|stamp|museum/i;
+  /interior|innenraum|engine|motorraum|dashboard|armaturenbrett|cockpit|logo|badge|emblem|wheel|felge|seat|trunk|kofferraum|detail|steering|lenkrad|light|leuchte|licht|rear|heck|back|concept|vision|prototyp|study|safety car|model car|modell|\btoys?\b|scale|lego|diecast|crash|wreck|accident|police|polizei|polizia|guardia|carabinieri|taxi|rally|race|racing|t16|drawing|brochure|advert|patent|stamp|museum/i;
 const FRONT_WORDS = /front|frontansicht|vorne|3\/4|three.quarter/i;
 const LICENSE_OK = /^(cc[ -]by(-sa)?( \d(\.\d)?)?|cc0|public domain|pd)/i;
 
@@ -140,19 +141,22 @@ async function findImage(entry) {
     .map(toCandidate)
     .filter(isUsable)
     .filter((c) => titleMatches(c.title, entry.match ?? entry.query))
+    .filter((c) => !entry.exclude || !new RegExp(entry.exclude, "i").test(c.title))
     .sort((a, b) => score(b) - score(a));
   return { chosen: candidates[0] ?? null, candidates: candidates.slice(0, 5) };
 }
 
 async function main() {
   const list = JSON.parse(await readFile(join(root, "scripts/car-list.json"), "utf8"));
-  const only = process.argv[2]; // 例: node scripts/fetch-wikimedia.mjs "Toyota Prius"
+  // 例: node scripts/fetch-wikimedia.mjs "Toyota Prius" "Toyota Supra"(指定した車種だけ取り直す)
+  const onlyList = process.argv.slice(2);
+  const only = onlyList.length > 0;
   const cars = [];
   const report = {};
   const missing = [];
 
   for (const entry of list) {
-    if (only && entry.query !== only) continue;
+    if (only && !onlyList.includes(entry.query)) continue;
     try {
       const { chosen, candidates } = await findImage(entry);
       report[entry.query] = candidates.map((c) => ({ title: c.title, url: c.sourceUrl, license: c.license }));
