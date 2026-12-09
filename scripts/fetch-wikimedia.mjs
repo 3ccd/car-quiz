@@ -7,6 +7,7 @@
 // を足して再実行すると、その写真に固定できます。候補は data/candidates.json に書き出します。
 // "exclude" に正規表現を書くと、タイトルにそれを含む写真を除外します(例: 派生車種)。
 // "match" を書くと、写真のタイトルに含まれていなければならない語を指定できます(省略時は query と同じ)。
+// 語の末尾に * を付けると前方一致になります。
 // 社内プロキシなどを通す場合は NODE_USE_ENV_PROXY=1 を付けて実行してください。
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -114,7 +115,12 @@ function titleMatches(title, match) {
   const t = title.replace(/^File:/, "").replace(/[_]/g, " ");
   return match
     .split(/\s+/)
-    .every((w) => new RegExp(`(^|[^a-z0-9])${escapeRe(w)}([^a-z0-9]|$)`, "i").test(t));
+    .every((w) =>
+      // 末尾が * の語は前方一致(例: "Hurac*" は Huracán にも Huracan にも一致)
+      w.endsWith("*")
+        ? new RegExp(`(^|[^a-z0-9])${escapeRe(w.slice(0, -1))}`, "i").test(t)
+        : new RegExp(`(^|[^a-z0-9])${escapeRe(w)}([^a-z0-9]|$)`, "i").test(t),
+    );
 }
 
 function score(c) {
@@ -149,7 +155,17 @@ async function findImage(entry) {
 async function main() {
   const list = JSON.parse(await readFile(join(root, "scripts/car-list.json"), "utf8"));
   // 例: node scripts/fetch-wikimedia.mjs "Toyota Prius" "Toyota Supra"(指定した車種だけ取り直す)
-  const onlyList = process.argv.slice(2);
+  //    node scripts/fetch-wikimedia.mjs --missing(data/cars.json にまだない車種だけ取得する)
+  const args = process.argv.slice(2);
+  let onlyList = args.filter((a) => !a.startsWith("--"));
+  if (args.includes("--missing")) {
+    const have = new Set(
+      JSON.parse(await readFile(join(root, "data/cars.json"), "utf8").catch(() => "[]")).map((c) => c.id),
+    );
+    onlyList = list.filter((e) => !have.has(slug(e.query))).map((e) => e.query);
+    console.log(`未取得の車種: ${onlyList.length}台`);
+    if (onlyList.length === 0) return;
+  }
   const only = onlyList.length > 0;
   const cars = [];
   const report = {};
