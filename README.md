@@ -41,14 +41,22 @@ npm run dev                  # http://localhost:3000
 
 ```bash
 npm run cars:fetch   # Wikimedia Commons から写真を探して data/cars.json を作る
-npm run cars:seed    # data/cars.json を Supabase に登録する
+npm run cars:sql     # data/cars.json から supabase/seed.sql を作る
 ```
+
+できた `supabase/seed.sql` を、Supabase の SQL Editor に貼り付けて実行すると登録されます(秘密鍵は不要です)。
+service_role key を使って直接登録する場合は、`.env.local` に鍵を書いてから `npm run cars:seed` を実行します。
+
+- 写真は `/review` ページで一覧にして確認できます。
+- Wikimedia はアクセスが続くと制限がかかります。そのためスクリプトは1台ごとに待ちながら取得し、全体で数分〜十数分かかります。
+  社内プロキシなどを通す環境では、`NODE_USE_ENV_PROXY=1 npm run cars:fetch` のように実行してください。
 
 - 出題する車種は [`scripts/car-list.json`](scripts/car-list.json) で増やしたり減らしたりできます。
 - 自動で選ばれた写真が不適切な場合(内装やほかの車が写っているなど)は、写真を指定し直せます。
   1. `data/candidates.json` の候補を確認するか、Commons で写真を探します。
   2. `car-list.json` の該当行に `"file": "File:〇〇.jpg"` を追加します。
-  3. `npm run cars:fetch -- "Toyota Prius"` のように、その1車種だけを取り直します。
+  3. `npm run cars:fetch -- "Toyota Prius"` のように、その車種だけを取り直します(複数指定も可)。
+- 派生車種などを除外したいときは `"exclude": "Cross|Sport"` のように正規表現で指定します。
 - Supabase の Table Editor で `enabled` を `false` にすると、その車は出題されなくなります。
 - `public/cars.json` は、Supabase が使えないときの予備データです(`cars:fetch` が同じ内容を書き出します)。
 

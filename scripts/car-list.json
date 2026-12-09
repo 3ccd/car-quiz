@@ -1,6 +1,6 @@
 [
   {"maker": "トヨタ", "model": "プリウス", "query": "Toyota Prius", "exclude": "Prius (c|v|\\+)|Alpha"},
-  {"maker": "トヨタ", "model": "カローラ", "query": "Toyota Corolla"},
+  {"maker": "トヨタ", "model": "カローラ", "query": "Toyota Corolla", "exclude": "Cross|Spacio|Verso|Levin|Trueno|Rumion"},
   {"maker": "トヨタ", "model": "クラウン", "query": "Toyota Crown"},
   {"maker": "トヨタ", "model": "スープラ", "query": "Toyota Supra"},
   {"maker": "トヨタ", "model": "ランドクルーザー", "query": "Toyota Land Cruiser", "exclude": "Prado"},
@@ -58,7 +58,7 @@
   {"maker": "BMW", "model": "X5", "query": "BMW X5"},
   {"maker": "アウディ", "model": "R8", "query": "Audi R8"},
   {"maker": "アウディ", "model": "TT", "query": "Audi TT"},
-  {"maker": "アウディ", "model": "A4", "query": "Audi A4"},
+  {"maker": "アウディ", "model": "A4", "query": "Audi A4", "exclude": "DTM|allroad|touring|Avant"},
   {"maker": "フォルクスワーゲン", "model": "ゴルフ", "query": "Volkswagen Golf GTI", "match": "Golf"},
   {"maker": "フォルクスワーゲン", "model": "ビートル", "query": "Volkswagen Beetle"},
   {"maker": "フォルクスワーゲン", "model": "ID.4", "query": "Volkswagen ID.4"},
