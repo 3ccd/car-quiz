@@ -11,6 +11,7 @@ import {
   type Question,
   type RoundResult,
 } from "./types";
+import { fallbackCrops } from "./photos";
 
 export const MAKER_POINTS = 100;
 export const MODEL_POINTS = 200;
@@ -44,13 +45,15 @@ export function makeQuestions(cars: Car[], rounds: number): Question[] {
       // 車名の選択肢には、同じメーカーの別の車種を優先して混ぜる(車名の選択肢からメーカーが推測できないように)
       const sameMaker = cars.filter((c) => c.maker === car.maker).map((c) => c.model);
       const otherModels = cars.filter((c) => c.maker !== car.maker).map((c) => c.model);
+      const [crop] = shuffle(fallbackCrops(car.imageUrl));
       return {
         car,
+        crop,
         makerChoices: pickChoices(car.maker, [], makers),
         modelChoices: pickChoices(car.model, sameMaker.slice(0, 2), otherModels),
-        // 車は写真の中央付近に写っていることが多いので、その範囲から拡大位置を選ぶ
-        focusX: 0.25 + Math.random() * 0.5,
-        focusY: 0.35 + Math.random() * 0.3,
+        // 詳細写真が取れない場合は、カタログの代表写真で出題する。
+        focusX: crop.x,
+        focusY: crop.y,
       };
     });
 }
@@ -76,9 +79,9 @@ export function initialState(): GameState {
 
 export function startGame(
   prev: GameState,
-  opts: { mode: Mode; rounds: number; cars: Car[]; players: Player[]; now: number },
+  opts: { mode: Mode; questions: Question[]; players: Player[]; now: number },
 ): GameState {
-  const questions = makeQuestions(opts.cars, opts.rounds);
+  const { questions } = opts;
   return {
     ...initialState(),
     phase: "question",

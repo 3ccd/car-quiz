@@ -9,15 +9,21 @@ export function useName() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    setNameState(localStorage.getItem(KEY) ?? "");
+    try {
+      setNameState((localStorage.getItem(KEY) ?? "").slice(0, 12));
+    } catch {
+      // Private browser settings can disable storage.
+    }
     setLoaded(true);
   }, []);
 
-  const setName = (v: string) => {
-    const trimmed = v.slice(0, 12);
-    setNameState(trimmed);
-    localStorage.setItem(KEY, trimmed);
+  const rememberName = (value: string) => {
+    try {
+      localStorage.setItem(KEY, value);
+    } catch {
+      // Joining still works without remembered names.
+    }
   };
 
-  return { name, setName, loaded };
+  return { name, setName: setNameState, rememberName, loaded };
 }
