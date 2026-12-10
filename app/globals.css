@@ -181,6 +181,10 @@ button.toggle[aria-pressed="true"] {
   transition: transform 0.45s ease;
 }
 
+.photo.catalog-photo {
+  aspect-ratio: 4 / 3;
+}
+
 .hint-bar {
   position: absolute;
   left: 8px;

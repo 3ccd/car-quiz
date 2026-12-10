@@ -1,3 +1,12 @@
+export type PhotoPart = "headlight" | "mirror" | "pillar" | "taillight" | "interior";
+
+export type Crop = {
+  part: PhotoPart;
+  imageUrl?: string;
+  x: number;
+  y: number;
+};
+
 export type Car = {
   id: string;
   maker: string;
@@ -11,6 +20,7 @@ export type Car = {
 
 export type Question = {
   car: Car;
+  crop?: Crop;
   makerChoices: string[];
   modelChoices: string[];
   /** 拡大表示の中心(0〜1)。全員同じ位置を見る */

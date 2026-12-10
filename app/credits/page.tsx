@@ -19,7 +19,7 @@ export default function CreditsPage() {
       </Link>
       <h1>写真のクレジット</h1>
       <p className="muted">
-        このゲームの写真は、各撮影者がクリエイティブ・コモンズなどのライセンスで公開しているものです。
+        写真出典はカーセンサーです。各車種の出典から掲載元のページを確認できます。
       </p>
       <section className="panel">
         {cars === null && <p className="muted">読み込み中…</p>}

@@ -1,90 +1,112 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import { useState } from "react";
-import { normalizeRoomCode, randomRoomCode } from "@/lib/game";
-import { isSupabaseConfigured } from "@/lib/supabase";
-import { MAX_PLAYERS } from "@/lib/types";
+import { normalizeRoomCode } from "@/lib/game";
 import { useName } from "@/lib/useName";
-import { SOLO_CODE } from "@/lib/useRoom";
+import { SOLO_CODE, useRoom } from "@/lib/useRoom";
+import type { Player } from "@/lib/types";
+import { Finished, Lobby, QuestionView } from "./views";
 
-export default function Home() {
-  const router = useRouter();
-  const { name, setName } = useName();
-  const [joinCode, setJoinCode] = useState("");
-  const hasName = name.trim().length > 0;
-  const code = normalizeRoomCode(joinCode);
+export default function RoomPage() {
+  const params = useParams<{ code: string }>();
+  const raw = params.code ?? "";
+  const code = raw.toLowerCase() === SOLO_CODE ? SOLO_CODE : normalizeRoomCode(raw);
+  if (code !== SOLO_CODE && code.length < 4) {
+    return <Notice title="部屋コードを確認してください">4〜8文字の部屋コードが必要です。</Notice>;
+  }
+  return <RoomEntry key={code} code={code} />;
+}
 
-  return (
-    <>
-      <h1>🚗 車クイズ</h1>
-      <p className="muted">写真の車のメーカーと車名を当てよう。部屋コードを共有すれば、最大{MAX_PLAYERS}人で対戦・協力できます。</p>
+function RoomEntry({ code }: { code: string }) {
+  const { name, setName, rememberName, loaded } = useName();
+  const [player, setPlayer] = useState<Player | null>(null);
 
-      <section className="panel">
-        <h2>あなたの名前</h2>
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="ニックネーム(12文字まで)"
-          aria-label="あなたの名前"
-          maxLength={12}
-        />
-      </section>
+  if (!loaded) return <p className="muted">読み込み中…</p>;
 
-      <section className="panel">
-        <h2>友達と遊ぶ</h2>
-        {!isSupabaseConfigured && (
-          <p className="error">
-            Supabaseが未設定のため、友達との対戦・協力は使えません。ひとりで練習は遊べます。
-          </p>
-        )}
-        <div className="row">
-          <button
-            className="primary"
-            disabled={!hasName || !isSupabaseConfigured}
-            onClick={() => router.push(`/room/${randomRoomCode()}`)}
-          >
-            部屋を作る
-          </button>
-          <span className="muted small">作った部屋のコードを友達に伝えてください</span>
-        </div>
+  if (!player) {
+    return (
+      <>
+        <h1>{code === SOLO_CODE ? "ひとりで練習" : `部屋 ${code} に参加`}</h1>
         <form
-          className="row"
-          style={{ marginTop: 14 }}
+          className="panel row"
           onSubmit={(e) => {
             e.preventDefault();
-            if (code.length >= 4) router.push(`/room/${code}`);
+            const nickname = name.trim();
+            if (!nickname) return;
+            rememberName(nickname);
+            setPlayer({ id: crypto.randomUUID(), name: nickname, joinedAt: Date.now() });
           }}
         >
           <input
             type="text"
-            className="code-input"
-            value={joinCode}
-            onChange={(e) => setJoinCode(e.target.value)}
-            placeholder="部屋コード"
-            aria-label="部屋コード"
-            maxLength={8}
-            autoCapitalize="characters"
-            autoComplete="off"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="ニックネーム"
+            aria-label="あなたの名前"
+            maxLength={12}
+            autoFocus
           />
-          <button type="submit" disabled={!hasName || code.length < 4 || !isSupabaseConfigured}>
-            参加する
+          <button className="primary" type="submit" disabled={!name.trim()}>
+            {code === SOLO_CODE ? "練習する" : "この名前で参加"}
           </button>
         </form>
-      </section>
+      </>
+    );
+  }
 
-      <section className="panel">
-        <h2>ひとりで練習</h2>
-        <button disabled={!hasName} onClick={() => router.push(`/room/${SOLO_CODE}`)}>
-          ひとりで遊ぶ
-        </button>
-      </section>
+  return <Room code={code} player={player} retry={() => setPlayer(null)} />;
+}
 
-      {!hasName && <p className="muted small">はじめに名前を入力してください。</p>}
-      <p className="muted small" style={{ marginTop: 24 }}>
-        <a href="/credits">写真のクレジット</a>
-      </p>
+function Room({ code, player, retry }: { code: string; player: Player; retry: () => void }) {
+  const room = useRoom(code, player);
+  const { status, game } = room;
+
+  if (status === "no-supabase") {
+    return (
+      <Notice title="対戦・協力は使えません">
+        Supabaseの環境変数が設定されていません。<Link href={`/room/${SOLO_CODE}`}>ひとりで遊ぶ</Link>
+      </Notice>
+    );
+  }
+  if (status === "full") {
+    return (
+      <Notice title="満室です">
+        3人が参加しています。空きが出たら再試行してください。{" "}
+        <button onClick={retry}>参加画面へ戻る</button>
+      </Notice>
+    );
+  }
+  if (status === "error") {
+    return <Notice title="接続エラー">{room.error}</Notice>;
+  }
+  if (status === "connecting") return <p className="muted">部屋に接続しています…</p>;
+
+  return (
+    <>
+      <div className="spread">
+        <Link href="/" className="small">
+          ← トップへ
+        </Link>
+        {code !== SOLO_CODE && <span className="muted small">部屋コード {code}</span>}
+      </div>
+      {game.phase === "lobby" && <Lobby room={room} code={code} />}
+      {(game.phase === "question" || game.phase === "reveal") && <QuestionView key={game.round} room={room} />}
+      {game.phase === "finished" && <Finished room={room} />}
+      {room.error && <p className="error">{room.error}</p>}
+    </>
+  );
+}
+
+function Notice({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <>
+      <h1>{title}</h1>
+      <div className="panel">
+        <p>{children}</p>
+        <Link href="/">トップへ戻る</Link>
+      </div>
     </>
   );
 }

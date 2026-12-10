@@ -20,14 +20,13 @@ export default function ReviewPage() {
       </Link>
       <h1>写真の確認</h1>
       <p className="muted small">
-        {cars ? `${cars.length}台` : "読み込み中…"}。不適切な写真は scripts/car-list.json に &quot;file&quot; または
-        &quot;exclude&quot; を書いて取り直してください(README参照)。
+        {cars ? `カーセンサーの写真・${cars.length}車種` : "読み込み中…"}
       </p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 12, marginTop: 16 }}>
         {(cars ?? []).map((c) => (
           <figure key={c.id} style={{ margin: 0 }} className="panel">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={c.imageUrl} alt={`${c.maker} ${c.model}`} loading="lazy" style={{ width: "100%", borderRadius: 8 }} />
+            <img src={c.imageUrl} alt={`${c.maker} ${c.model}`} loading="lazy" referrerPolicy="no-referrer" style={{ width: "100%", borderRadius: 8 }} />
             <figcaption>
               <strong>
                 {c.maker} {c.model}

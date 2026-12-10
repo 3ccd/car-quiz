@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
-import { loadCars } from "./cars";
-import { addTeamHint, backToLobby, initialState, startGame, submitAnswer, tick, updateSelection } from "./game";
+import { chooseCatalogCrop, loadCars } from "./cars";
+import { addTeamHint, backToLobby, initialState, makeQuestions, startGame, submitAnswer, tick, updateSelection } from "./game";
+import { roomMembers } from "./players";
 import { getSupabase } from "./supabase";
-import { MAX_PLAYERS, QUESTION_MS, type Answer, type GameState, type Mode, type Player } from "./types";
+import { QUESTION_MS, type Answer, type GameState, type Mode, type Player } from "./types";
 
 export type RoomStatus = "connecting" | "ready" | "full" | "error" | "no-supabase";
 
@@ -16,33 +17,8 @@ type AnswerPayload = { playerId: string; answer: Answer };
 type HintPayload = { playerId: string };
 type SelectPayload = { playerId: string; maker: string | null; model: string | null };
 
-function getPlayerId(): string {
-  // タブごとに別のプレイヤーとして扱う(同じPCの2つのタブでも動作確認できるように)
-  const key = "car-quiz:player-id";
-  let id = sessionStorage.getItem(key);
-  if (!id) {
-    id = crypto.randomUUID();
-    sessionStorage.setItem(key, id);
-  }
-  return id;
-}
-
-function playersFromPresence(channel: RealtimeChannel): Player[] {
-  const raw = channel.presenceState<{ id: string; name: string; joinedAt: number }>();
-  const list: Player[] = [];
-  for (const metas of Object.values(raw)) {
-    const m = metas[0];
-    if (m?.id) list.push({ id: m.id, name: m.name, joinedAt: m.joinedAt });
-  }
-  return list.sort((a, b) => a.joinedAt - b.joinedAt || a.id.localeCompare(b.id));
-}
-
-export function useRoom(code: string, name: string) {
+export function useRoom(code: string, me: Player) {
   const isSolo = code === SOLO_CODE;
-  const me = useMemo<Player | null>(
-    () => (name ? { id: getPlayerId(), name, joinedAt: Date.now() } : null),
-    [name],
-  );
 
   const [status, setStatus] = useState<RoomStatus>("connecting");
   const [players, setPlayers] = useState<Player[]>([]);
@@ -52,7 +28,8 @@ export function useRoom(code: string, name: string) {
   const gameRef = useRef<GameState>(game);
   const channelRef = useRef<RealtimeChannel | null>(null);
   const playersRef = useRef<Player[]>([]);
-  const isHost = !!me && players[0]?.id === me.id;
+  const startingRef = useRef(false);
+  const isHost = players[0]?.id === me.id;
   const isHostRef = useRef(isHost);
   isHostRef.current = isHost;
 
@@ -77,9 +54,9 @@ export function useRoom(code: string, name: string) {
 
   // 接続とプレゼンス(参加者一覧)
   useEffect(() => {
-    if (!me) return;
     if (isSolo) {
       playersRef.current = [me];
+      isHostRef.current = true;
       setPlayers([me]);
       setStatus("ready");
       return;
@@ -99,21 +76,23 @@ export function useRoom(code: string, name: string) {
     channel
       .on("presence", { event: "sync" }, () => {
         if (left) return;
-        const all = playersFromPresence(channel);
-        const members = all.slice(0, MAX_PLAYERS);
-        if (all.some((p) => p.id === me.id) && !members.some((p) => p.id === me.id)) {
+        const presence = channel.presenceState<Player>();
+        const members = roomMembers(presence);
+        const tracked = Object.values(presence).some((metas) => metas.some((p) => p.id === me.id));
+        if (tracked && !members.some((p) => p.id === me.id)) {
           left = true;
+          isHostRef.current = false;
           setStatus("full");
-          void channel.untrack();
           void supabase.removeChannel(channel);
           channelRef.current = null;
           return;
         }
         playersRef.current = members;
+        isHostRef.current = members[0]?.id === me.id;
         setPlayers(members);
+        if (tracked) setStatus("ready");
         // ホストは新しく来た人にも現在の状態を送る(ホストが抜けたときは次に古い参加者が引き継ぐ)
-        if (members[0]?.id === me.id) {
-          isHostRef.current = true;
+        if (isHostRef.current) {
           broadcastState(gameRef.current);
         }
       })
@@ -143,10 +122,16 @@ export function useRoom(code: string, name: string) {
         commit(updateSelection(gameRef.current, p.playerId, { maker: p.maker, model: p.model }));
       })
       .subscribe(async (s) => {
+        if (left) return;
         if (s === "SUBSCRIBED") {
-          await channel.track({ id: me.id, name: me.name, joinedAt: me.joinedAt });
+          const tracked = await channel.track(me).catch(() => "error");
+          if (left) return;
+          if (tracked !== "ok") {
+            setError("参加情報を登録できませんでした。ページを再読み込みしてください。");
+            setStatus("error");
+            return;
+          }
           void channel.send({ type: "broadcast", event: "hello", payload: {} });
-          setStatus((prev) => (prev === "full" ? prev : "ready"));
         } else if (s === "CHANNEL_ERROR" || s === "TIMED_OUT") {
           setStatus("error");
           setError("リアルタイム接続に失敗しました。ページを再読み込みしてください。");
@@ -155,6 +140,7 @@ export function useRoom(code: string, name: string) {
 
     return () => {
       left = true;
+      isHostRef.current = false;
       channelRef.current = null;
       void supabase.removeChannel(channel);
     };
@@ -172,7 +158,8 @@ export function useRoom(code: string, name: string) {
 
   const start = useCallback(
     async (mode: Mode, rounds: number) => {
-      if (!isHostRef.current) return;
+      if (!isHostRef.current || startingRef.current) return;
+      startingRef.current = true;
       setError(null);
       try {
         const cars = await loadCars();
@@ -180,17 +167,20 @@ export function useRoom(code: string, name: string) {
           setError("車のデータが4台以上必要です。データ登録スクリプトを実行してください。");
           return;
         }
+        const questions = await Promise.all(makeQuestions(cars, rounds).map(chooseCatalogCrop));
+        if (!isHostRef.current) return;
         commit(
           startGame(gameRef.current, {
             mode,
-            rounds: Math.min(rounds, cars.length),
-            cars,
+            questions,
             players: playersRef.current,
             now: Date.now(),
           }),
         );
       } catch (e) {
         setError(`車のデータを読み込めませんでした: ${(e as Error).message}`);
+      } finally {
+        startingRef.current = false;
       }
     },
     [commit],

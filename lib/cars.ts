@@ -1,40 +1,21 @@
-import { getSupabase } from "./supabase";
-import type { Car } from "./types";
+import type { Car, Crop, Question } from "./types";
 
-type CarRow = {
-  id: string;
-  maker: string;
-  model: string;
-  image_url: string;
-  credit: string | null;
-  license: string | null;
-  license_url: string | null;
-  source_url: string | null;
-};
-
-/** Supabaseの cars テーブルから読み込む。使えないときは public/cars.json を使う */
 export async function loadCars(): Promise<Car[]> {
-  const supabase = getSupabase();
-  if (supabase) {
-    const { data, error } = await supabase
-      .from("cars")
-      .select("id, maker, model, image_url, credit, license, license_url, source_url")
-      .eq("enabled", true);
-    if (!error && data && data.length > 0) {
-      return (data as CarRow[]).map((r) => ({
-        id: r.id,
-        maker: r.maker,
-        model: r.model,
-        imageUrl: r.image_url,
-        credit: r.credit,
-        license: r.license,
-        licenseUrl: r.license_url,
-        sourceUrl: r.source_url,
-      }));
-    }
-    if (error) console.warn("Supabaseから車のデータを読めませんでした:", error.message);
+  const response = await fetch("/cars.json");
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return (await response.json()) as Car[];
+}
+
+export async function chooseCatalogCrop(question: Question): Promise<Question> {
+  try {
+    const response = await fetch(`/api/car-photos?id=${encodeURIComponent(question.car.id)}`, {
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!response.ok) return question;
+    const crops = (await response.json()) as Crop[];
+    const crop = crops[Math.floor(Math.random() * crops.length)];
+    return crop ? { ...question, crop, focusX: crop.x, focusY: crop.y } : question;
+  } catch {
+    return question;
   }
-  const res = await fetch("/cars.json", { cache: "no-store" });
-  if (!res.ok) return [];
-  return (await res.json()) as Car[];
 }

@@ -1,0 +1,441 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { COOP_ALL_CORRECT_BONUS, maxScorePerRound, teamScore } from "@/lib/game";
+import {
+  HINT_MULTIPLIERS,
+  MAX_HINTS,
+  MAX_PLAYERS,
+  QUESTION_MS,
+  ZOOM_LEVELS,
+  type GameState,
+  type Mode,
+  type Player,
+} from "@/lib/types";
+import { SOLO_CODE, type useRoom } from "@/lib/useRoom";
+
+type Room = ReturnType<typeof useRoom>;
+
+const MODE_LABEL: Record<Mode, string> = { versus: "対戦", coop: "協力" };
+const ROUND_OPTIONS = [5, 10, 15];
+
+function useNow(intervalMs = 200) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), intervalMs);
+    return () => clearInterval(t);
+  }, [intervalMs]);
+  return now;
+}
+
+function nameOf(game: GameState, players: Player[], id: string) {
+  return players.find((p) => p.id === id)?.name ?? game.participants.find((p) => p.id === id)?.name ?? "?";
+}
+
+/* ---------------- ロビー ---------------- */
+
+export function Lobby({ room, code }: { room: Room; code: string }) {
+  const { players, isHost, me } = room;
+  const [mode, setMode] = useState<Mode>(room.game.mode);
+  const [rounds, setRounds] = useState(room.game.totalRounds || 10);
+  const [starting, setStarting] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const solo = code === SOLO_CODE;
+  const host = players[0];
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(`${location.origin}/room/${code}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      /* クリップボードが使えない環境では何もしない */
+    }
+  };
+
+  return (
+    <>
+      {!solo && (
+        <section className="panel">
+          <div className="spread">
+            <div>
+              <div className="muted small">部屋コード</div>
+              <div className="room-code">{code}</div>
+            </div>
+            <button onClick={copyLink}>{copied ? "コピーしました" : "招待リンクをコピー"}</button>
+          </div>
+          <p className="muted small">このコードを友達に伝えると、トップ画面から参加できます。</p>
+        </section>
+      )}
+
+      <section className="panel">
+        <h2>
+          参加者 {players.length}/{solo ? 1 : MAX_PLAYERS}
+        </h2>
+        <ul className="players">
+          {players.map((p) => (
+            <li key={p.id}>
+              <span>
+                {p.name}
+                {p.id === host?.id && !solo && <span className="tag">ホスト</span>}
+                {p.id === me?.id && <span className="tag">あなた</span>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="panel">
+        <h2>ゲーム設定</h2>
+        {isHost ? (
+          <>
+            {!solo && (
+              <>
+                <div className="label">モード</div>
+                <div className="row">
+                  {(["versus", "coop"] as Mode[]).map((m) => (
+                    <button key={m} className="toggle" aria-pressed={mode === m} onClick={() => setMode(m)}>
+                      {MODE_LABEL[m]}
+                    </button>
+                  ))}
+                </div>
+                <p className="muted small">
+                  {mode === "versus"
+                    ? "個人戦。早く正解するほどボーナス点が入ります。"
+                    : "チーム戦。仲間の選択が見えます。ヒントはチームで共有され、だれかが使うと全員の写真が縮小されます。全員正解でボーナス。"}
+                </p>
+              </>
+            )}
+            <p className="muted small">
+              写真は拡大した状態で出題されます。ヒントを使うと縮小されますが、得点は 100% → 75% → 50% → 30% と下がります。
+            </p>
+            <div className="label">問題数</div>
+            <div className="row">
+              {ROUND_OPTIONS.map((n) => (
+                <button key={n} className="toggle" aria-pressed={rounds === n} onClick={() => setRounds(n)}>
+                  {n}問
+                </button>
+              ))}
+            </div>
+            <div style={{ marginTop: 18 }}>
+              <button
+                className="primary"
+                disabled={starting}
+                onClick={async () => {
+                  setStarting(true);
+                  await room.start(solo ? "versus" : mode, rounds);
+                  setStarting(false);
+                }}
+              >
+                {starting ? "準備中…" : "スタート"}
+              </button>
+            </div>
+          </>
+        ) : (
+          <p className="muted">ホスト({host?.name})がゲームを始めるのを待っています…</p>
+        )}
+      </section>
+    </>
+  );
+}
+
+/* ---------------- 出題と答え合わせ ---------------- */
+
+export function QuestionView({ room }: { room: Room }) {
+  const { game, me, players } = room;
+  const q = game.questions[game.round];
+  const now = useNow();
+  const [maker, setMaker] = useState<string | null>(null);
+  const [model, setModel] = useState<string | null>(null);
+  const [soloHints, setSoloHints] = useState(0);
+  const [alternateFailed, setAlternateFailed] = useState(false);
+
+  // 次の問題の写真を先に読み込んでおく
+  useEffect(() => {
+    const next = game.questions[game.round + 1];
+    if (next) {
+      const image = new Image();
+      image.referrerPolicy = "no-referrer";
+      image.src = next.crop?.imageUrl ?? next.car.imageUrl;
+    }
+  }, [game.questions, game.round]);
+
+  if (!q) return null;
+
+  const revealed = game.phase === "reveal";
+  const isParticipant = !!me && game.participants.some((p) => p.id === me.id);
+  const myAnswer = me ? game.answers[me.id] : undefined;
+  const locked = revealed || !!myAnswer || !isParticipant;
+  const remain = Math.max(0, game.deadline - now);
+  const coop = game.mode === "coop";
+  // 協力モードではヒントをチームで共有する
+  const hints = coop ? game.teamHints ?? 0 : soloHints;
+  const applyHint = () => (coop ? room.teamHint() : setSoloHints((h) => Math.min(MAX_HINTS, h + 1)));
+  // 答え合わせ中と観戦中は全体を見せる
+  const zoom = revealed || !isParticipant ? 1 : ZOOM_LEVELS[hints];
+  const canHint = !locked && hints < MAX_HINTS;
+  const photo = revealed || alternateFailed ? q.car.imageUrl : q.crop?.imageUrl ?? q.car.imageUrl;
+  const focusX = alternateFailed ? 0.31 : q.focusX ?? 0.5;
+  const focusY = alternateFailed ? 0.51 : q.focusY ?? 0.5;
+  const center = (coordinate: number) => Math.max(1 - zoom, Math.min(0, 0.5 - coordinate * zoom)) * 100;
+
+  const choose = (kind: "maker" | "model", value: string) => {
+    if (locked) return;
+    const nextMaker = kind === "maker" ? value : maker;
+    const nextModel = kind === "model" ? value : model;
+    setMaker(nextMaker);
+    setModel(nextModel);
+    room.select(nextMaker, nextModel);
+  };
+
+  // 協力モードで、各選択肢を選んでいる仲間の名前
+  const matesOn = (kind: "maker" | "model", value: string) => {
+    if (!coop) return [];
+    return game.participants
+      .filter((p) => p.id !== me?.id)
+      .filter((p) => (game.answers[p.id] ?? game.selections[p.id])?.[kind] === value)
+      .map((p) => p.name);
+  };
+
+  const choiceClass = (kind: "maker" | "model", value: string) => {
+    if (!revealed) return "choice";
+    const correct = kind === "maker" ? q.car.maker : q.car.model;
+    const picked = (myAnswer?.[kind] ?? null) === value;
+    if (value === correct) return "choice correct";
+    if (picked) return "choice wrong";
+    return "choice";
+  };
+
+  const renderChoices = (kind: "maker" | "model", options: string[], selected: string | null) => (
+    <div className="choices">
+      {options.map((opt) => {
+        const mates = matesOn(kind, opt);
+        const pressed = (myAnswer ? myAnswer[kind] : selected) === opt;
+        return (
+          <button
+            key={opt}
+            className={choiceClass(kind, opt)}
+            aria-pressed={pressed}
+            disabled={locked && !revealed}
+            onClick={() => choose(kind, opt)}
+          >
+            {opt}
+            {mates.length > 0 && (
+              <div className="mates">
+                {mates.map((n) => (
+                  <span key={n} className="mate">
+                    {n}
+                  </span>
+                ))}
+              </div>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  return (
+    <>
+      <div className="spread" style={{ marginTop: 12 }}>
+        <strong>
+          第{game.round + 1}問 / {game.totalRounds}
+        </strong>
+        <span className="muted small">
+          {MODE_LABEL[game.mode]}
+          {!revealed && ` ・ 残り ${Math.ceil(remain / 1000)}秒`}
+        </span>
+      </div>
+
+      <div className={`timer ${!revealed && remain < 5000 ? "low" : ""}`}>
+        <div style={{ width: `${revealed ? 0 : (remain / QUESTION_MS) * 100}%` }} />
+      </div>
+
+      <div className="photo catalog-photo">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={photo}
+          alt="出題中の車の写真"
+          referrerPolicy="no-referrer"
+          onError={() => {
+            if (photo !== q.car.imageUrl) setAlternateFailed(true);
+          }}
+          style={{
+            transform: `translate(${center(focusX)}%, ${center(focusY)}%) scale(${zoom})`,
+            transformOrigin: "0 0",
+          }}
+        />
+        {!revealed && isParticipant && (
+          <div className="hint-bar">
+            <span className="hint-rate">得点 {Math.round(HINT_MULTIPLIERS[hints] * 100)}%</span>
+            <button className="hint-btn" disabled={!canHint} onClick={applyHint}>
+              {hints < MAX_HINTS
+                ? `🔍 ヒント:縮小する(→${Math.round(HINT_MULTIPLIERS[hints + 1] * 100)}%)`
+                : "全体を表示中"}
+            </button>
+          </div>
+        )}
+      </div>
+      {revealed && <Credit q={q} />}
+
+      {revealed && (
+        <div className="panel">
+          <div className="muted small">正解</div>
+          <div className="answer-big">
+            {q.car.maker} {q.car.model}
+          </div>
+        </div>
+      )}
+
+      <div className="label">メーカー</div>
+      {renderChoices("maker", q.makerChoices, maker)}
+      <div className="label">車名</div>
+      {renderChoices("model", q.modelChoices, model)}
+
+      {!revealed && isParticipant && (
+        <div style={{ marginTop: 16 }} className="row">
+          <button className="primary" disabled={!!myAnswer || !maker || !model} onClick={() => room.answer(maker, model, hints)}>
+            {myAnswer ? "回答しました" : "回答する"}
+          </button>
+          {myAnswer && <span className="muted small">ほかの人の回答を待っています…</span>}
+        </div>
+      )}
+      {!isParticipant && <p className="muted">観戦中です。次のゲームから参加できます。</p>}
+
+      <section className="panel">
+        <Scoreboard game={game} players={players} showRound={revealed} answeredOnly={!revealed} />
+      </section>
+    </>
+  );
+}
+
+function Credit({ q }: { q: GameState["questions"][number] }) {
+  const { credit, license, licenseUrl, sourceUrl } = q.car;
+  if (!credit && !license && !sourceUrl) return null;
+  return (
+    <div className="credit">
+      写真: {credit || "不明"}
+      {license && (
+        <>
+          {" / "}
+          {licenseUrl ? (
+            <a href={licenseUrl} target="_blank" rel="noreferrer">
+              {license}
+            </a>
+          ) : (
+            license
+          )}
+        </>
+      )}
+      {sourceUrl && (
+        <>
+          {" / "}
+          <a href={sourceUrl} target="_blank" rel="noreferrer">
+            出典
+          </a>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Scoreboard({
+  game,
+  players,
+  showRound,
+  answeredOnly,
+}: {
+  game: GameState;
+  players: Player[];
+  showRound: boolean;
+  answeredOnly: boolean;
+}) {
+  const coop = game.mode === "coop";
+  const rows = [...game.participants].sort((a, b) => (coop ? 0 : (game.scores[b.id] ?? 0) - (game.scores[a.id] ?? 0)));
+  return (
+    <>
+      {coop && (
+        <div className="spread" style={{ marginBottom: 10 }}>
+          <strong>チーム得点</strong>
+          <span className="answer-big">{teamScore(game)}</span>
+        </div>
+      )}
+      <div className="scoreboard">
+        {rows.map((p, i) => {
+          const r = game.results[p.id];
+          const online = players.some((x) => x.id === p.id);
+          return (
+            <div className="score-row" key={p.id}>
+              <span className="muted">{coop ? "・" : `${i + 1}`}</span>
+              <span>
+                {nameOf(game, players, p.id)}
+                {!online && <span className="tag">退出</span>}
+                {answeredOnly && game.answers[p.id] && <span className="tag">回答済み</span>}
+              </span>
+              <span>
+                {showRound && r && (
+                  <>
+                    <span className={`badge ${r.makerOk ? "ok" : "ng"}`}>メーカー</span>{" "}
+                    <span className={`badge ${r.modelOk ? "ok" : "ng"}`}>車名</span>{" "}
+                    {r.hints > 0 && <span className="tag">ヒント{r.hints}</span>}{" "}
+                    <span className="delta">+{r.points}</span>
+                  </>
+                )}
+              </span>
+              <span className="pts">{game.scores[p.id] ?? 0}</span>
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+/* ---------------- 結果 ---------------- */
+
+export function Finished({ room }: { room: Room }) {
+  const { game, players, isHost } = room;
+  const coop = game.mode === "coop";
+  const sorted = [...game.participants].sort((a, b) => (game.scores[b.id] ?? 0) - (game.scores[a.id] ?? 0));
+  const winner = sorted[0];
+  const max =
+    maxScorePerRound(game.mode) * game.totalRounds * game.participants.length +
+    (coop ? COOP_ALL_CORRECT_BONUS * game.totalRounds : 0);
+
+  return (
+    <>
+      <h1>結果発表</h1>
+      <section className="panel">
+        {coop ? (
+          <>
+            <div className="muted small">チーム得点</div>
+            <div className="room-code" style={{ letterSpacing: 0 }}>
+              {teamScore(game)}
+            </div>
+            <p className="muted small">
+              満点 {max} 点 ・ 全員正解ボーナス {game.coopBonus} 点を獲得
+            </p>
+          </>
+        ) : (
+          game.participants.length > 1 &&
+          winner && (
+            <p className="answer-big">🏆 {nameOf(game, players, winner.id)} の勝ち!</p>
+          )
+        )}
+        <Scoreboard game={game} players={players} showRound={false} answeredOnly={false} />
+      </section>
+      <section className="panel row">
+        {isHost ? (
+          <>
+            <button className="primary" onClick={() => room.start(game.mode, game.totalRounds)}>
+              同じ設定でもう一度
+            </button>
+            <button onClick={room.toLobby}>設定を変える</button>
+          </>
+        ) : (
+          <p className="muted">ホストが次のゲームを始めるのを待っています…</p>
+        )}
+      </section>
+    </>
+  );
+}
