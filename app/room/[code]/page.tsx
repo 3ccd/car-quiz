@@ -2,36 +2,41 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { normalizeRoomCode } from "@/lib/game";
 import { useName } from "@/lib/useName";
 import { SOLO_CODE, useRoom } from "@/lib/useRoom";
+import type { Player } from "@/lib/types";
 import { Finished, Lobby, QuestionView } from "./views";
 
 export default function RoomPage() {
   const params = useParams<{ code: string }>();
-  const raw = decodeURIComponent(params.code ?? "");
+  const raw = params.code ?? "";
   const code = raw.toLowerCase() === SOLO_CODE ? SOLO_CODE : normalizeRoomCode(raw);
-  const { name, setName, loaded } = useName();
-  const [confirmed, setConfirmed] = useState("");
+  if (code !== SOLO_CODE && code.length < 4) {
+    return <Notice title="部屋コードを確認してください">4〜8文字の部屋コードが必要です。</Notice>;
+  }
+  return <RoomEntry key={code} code={code} />;
+}
 
-  useEffect(() => {
-    if (loaded && name.trim() && !confirmed) setConfirmed(name.trim());
-    // 名前の確定は最初の1回だけ(入力のたびに再接続しないように)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loaded]);
+function RoomEntry({ code }: { code: string }) {
+  const { name, setName, rememberName, loaded } = useName();
+  const [player, setPlayer] = useState<Player | null>(null);
 
   if (!loaded) return <p className="muted">読み込み中…</p>;
 
-  if (!confirmed) {
+  if (!player) {
     return (
       <>
-        <h1>部屋に参加</h1>
+        <h1>{code === SOLO_CODE ? "ひとりで練習" : `部屋 ${code} に参加`}</h1>
         <form
           className="panel row"
           onSubmit={(e) => {
             e.preventDefault();
-            if (name.trim()) setConfirmed(name.trim());
+            const nickname = name.trim();
+            if (!nickname) return;
+            rememberName(nickname);
+            setPlayer({ id: crypto.randomUUID(), name: nickname, joinedAt: Date.now() });
           }}
         >
           <input
@@ -44,18 +49,18 @@ export default function RoomPage() {
             autoFocus
           />
           <button className="primary" type="submit" disabled={!name.trim()}>
-            決定
+            {code === SOLO_CODE ? "練習する" : "この名前で参加"}
           </button>
         </form>
       </>
     );
   }
 
-  return <Room code={code} name={confirmed} />;
+  return <Room code={code} player={player} retry={() => setPlayer(null)} />;
 }
 
-function Room({ code, name }: { code: string; name: string }) {
-  const room = useRoom(code, name);
+function Room({ code, player, retry }: { code: string; player: Player; retry: () => void }) {
+  const room = useRoom(code, player);
   const { status, game } = room;
 
   if (status === "no-supabase") {
@@ -66,7 +71,12 @@ function Room({ code, name }: { code: string; name: string }) {
     );
   }
   if (status === "full") {
-    return <Notice title="満員です">この部屋はすでに3人が参加しています。別の部屋コードを使ってください。</Notice>;
+    return (
+      <Notice title="満室です">
+        3人が参加しています。空きが出たら再試行してください。{" "}
+        <button onClick={retry}>参加画面へ戻る</button>
+      </Notice>
+    );
   }
   if (status === "error") {
     return <Notice title="接続エラー">{room.error}</Notice>;
