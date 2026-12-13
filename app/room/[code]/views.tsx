@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { COOP_ALL_CORRECT_BONUS, maxScorePerRound, teamScore } from "@/lib/game";
+import { useEffect, useRef, useState } from "react";
+import { COOP_ALL_CORRECT_BONUS, correctCount, maxScorePerRound, teamScore } from "@/lib/game";
 import {
   HINT_MULTIPLIERS,
   MAX_HINTS,
@@ -10,6 +10,7 @@ import {
   ZOOM_LEVELS,
   type GameState,
   type Mode,
+  type PhotoMode,
   type Player,
 } from "@/lib/types";
 import { SOLO_CODE, type useRoom } from "@/lib/useRoom";
@@ -17,6 +18,8 @@ import { SOLO_CODE, type useRoom } from "@/lib/useRoom";
 type Room = ReturnType<typeof useRoom>;
 
 const MODE_LABEL: Record<Mode, string> = { versus: "対戦", coop: "協力" };
+const PHOTO_LABEL: Record<PhotoMode, string> = { zoom: "ズーム", mosaic: "モザイク" };
+const MOSAIC_WIDTHS = [8, 16, 32] as const;
 const ROUND_OPTIONS = [5, 10, 15];
 
 function useNow(intervalMs = 200) {
@@ -37,6 +40,7 @@ function nameOf(game: GameState, players: Player[], id: string) {
 export function Lobby({ room, code }: { room: Room; code: string }) {
   const { players, isHost, me } = room;
   const [mode, setMode] = useState<Mode>(room.game.mode);
+  const [photoMode, setPhotoMode] = useState<PhotoMode>(room.game.photoMode ?? "zoom");
   const [rounds, setRounds] = useState(room.game.totalRounds || 10);
   const [starting, setStarting] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -102,12 +106,21 @@ export function Lobby({ room, code }: { room: Room; code: string }) {
                 <p className="muted small">
                   {mode === "versus"
                     ? "個人戦。早く正解するほどボーナス点が入ります。"
-                    : "チーム戦。仲間の選択が見えます。ヒントはチームで共有され、だれかが使うと全員の写真が縮小されます。全員正解でボーナス。"}
+                    : "チーム戦。仲間の選択が見えます。ヒントはチームで共有され、全員正解でボーナスが入ります。"}
                 </p>
               </>
             )}
+            <div className="label">写真の出題形式</div>
+            <div className="row">
+              {(["zoom", "mosaic"] as const).map((value) => (
+                <button key={value} className="toggle" aria-pressed={photoMode === value} onClick={() => setPhotoMode(value)}>
+                  {PHOTO_LABEL[value]}
+                </button>
+              ))}
+            </div>
             <p className="muted small">
-              写真は拡大した状態で出題されます。ヒントを使うと縮小されますが、得点は 100% → 75% → 50% → 30% と下がります。
+              {photoMode === "mosaic" ? "車全体を粗いモザイクで表示します。ヒントで少しずつ鮮明になります。" : "車の一部を拡大して表示します。ヒントで少しずつ全体が見えます。"}
+              得点は 100% → 75% → 50% → 30% と下がります。
             </p>
             <div className="label">問題数</div>
             <div className="row">
@@ -123,7 +136,7 @@ export function Lobby({ room, code }: { room: Room; code: string }) {
                 disabled={starting}
                 onClick={async () => {
                   setStarting(true);
-                  await room.start(solo ? "versus" : mode, rounds);
+                  await room.start(solo ? "versus" : mode, rounds, photoMode);
                   setStarting(false);
                 }}
               >
@@ -141,6 +154,34 @@ export function Lobby({ room, code }: { room: Room; code: string }) {
 
 /* ---------------- 出題と答え合わせ ---------------- */
 
+function MosaicPhoto({ src, width }: { src: string; width: number }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [image, setImage] = useState<HTMLImageElement | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const next = new Image();
+    next.referrerPolicy = "no-referrer";
+    next.onload = () => setImage(next);
+    next.onerror = () => setFailed(true);
+    next.src = src;
+    return () => { next.onload = null; next.onerror = null; };
+  }, [src]);
+
+  useEffect(() => {
+    const target = canvas.current;
+    const context = target?.getContext("2d");
+    if (!image || !target || !context) return;
+    target.width = width;
+    target.height = Math.max(1, Math.round(width * image.naturalHeight / image.naturalWidth));
+    context.drawImage(image, 0, 0, target.width, target.height);
+  }, [image, width]);
+
+  return failed
+    ? <p className="muted">写真を読み込めませんでした。</p>
+    : <canvas className="mosaic-photo" ref={canvas} role="img" aria-label="モザイクをかけた車の写真" />;
+}
+
 export function QuestionView({ room }: { room: Room }) {
   const { game, me, players } = room;
   const q = game.questions[game.round];
@@ -156,9 +197,9 @@ export function QuestionView({ room }: { room: Room }) {
     if (next) {
       const image = new Image();
       image.referrerPolicy = "no-referrer";
-      image.src = next.crop?.imageUrl ?? next.car.imageUrl;
+      image.src = game.photoMode === "mosaic" ? next.car.imageUrl : next.crop?.imageUrl ?? next.car.imageUrl;
     }
-  }, [game.questions, game.round]);
+  }, [game.questions, game.round, game.photoMode]);
 
   if (!q) return null;
 
@@ -168,13 +209,15 @@ export function QuestionView({ room }: { room: Room }) {
   const locked = revealed || !!myAnswer || !isParticipant;
   const remain = Math.max(0, game.deadline - now);
   const coop = game.mode === "coop";
+  const mosaic = game.photoMode === "mosaic";
   // 協力モードではヒントをチームで共有する
   const hints = coop ? game.teamHints ?? 0 : soloHints;
   const applyHint = () => (coop ? room.teamHint() : setSoloHints((h) => Math.min(MAX_HINTS, h + 1)));
   // 答え合わせ中と観戦中は全体を見せる
-  const zoom = revealed || !isParticipant ? 1 : ZOOM_LEVELS[hints];
+  const zoom = mosaic || revealed || !isParticipant ? 1 : ZOOM_LEVELS[hints];
   const canHint = !locked && hints < MAX_HINTS;
-  const photo = revealed || alternateFailed ? q.car.imageUrl : q.crop?.imageUrl ?? q.car.imageUrl;
+  const photo = mosaic || revealed || alternateFailed ? q.car.imageUrl : q.crop?.imageUrl ?? q.car.imageUrl;
+  const mosaicWidth = mosaic && !revealed && isParticipant ? MOSAIC_WIDTHS[hints] : undefined;
   const focusX = alternateFailed ? 0.31 : q.focusX ?? 0.5;
   const focusY = alternateFailed ? 0.51 : q.focusY ?? 0.5;
   const center = (coordinate: number) => Math.max(1 - zoom, Math.min(0, 0.5 - coordinate * zoom)) * 100;
@@ -242,7 +285,7 @@ export function QuestionView({ room }: { room: Room }) {
           第{game.round + 1}問 / {game.totalRounds}
         </strong>
         <span className="muted small">
-          {MODE_LABEL[game.mode]}
+          {MODE_LABEL[game.mode]} ・ {PHOTO_LABEL[game.photoMode ?? "zoom"]}
           {!revealed && ` ・ 残り ${Math.ceil(remain / 1000)}秒`}
         </span>
       </div>
@@ -252,26 +295,29 @@ export function QuestionView({ room }: { room: Room }) {
       </div>
 
       <div className="photo catalog-photo">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={photo}
-          alt="出題中の車の写真"
-          referrerPolicy="no-referrer"
-          onError={() => {
-            if (photo !== q.car.imageUrl) setAlternateFailed(true);
-          }}
-          style={{
-            transform: `translate(${center(focusX)}%, ${center(focusY)}%) scale(${zoom})`,
-            transformOrigin: "0 0",
-          }}
-        />
+        {mosaicWidth !== undefined ? <MosaicPhoto src={photo} width={mosaicWidth} /> : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={photo}
+            alt="出題中の車の写真"
+            referrerPolicy="no-referrer"
+            onError={() => {
+              if (photo !== q.car.imageUrl) setAlternateFailed(true);
+            }}
+            style={{
+              transform: `translate(${center(focusX)}%, ${center(focusY)}%) scale(${zoom})`,
+              transformOrigin: "0 0",
+              objectFit: mosaic ? "contain" : undefined,
+            }}
+          />
+        )}
         {!revealed && isParticipant && (
           <div className="hint-bar">
             <span className="hint-rate">得点 {Math.round(HINT_MULTIPLIERS[hints] * 100)}%</span>
             <button className="hint-btn" disabled={!canHint} onClick={applyHint}>
               {hints < MAX_HINTS
-                ? `🔍 ヒント:縮小する(→${Math.round(HINT_MULTIPLIERS[hints + 1] * 100)}%)`
-                : "全体を表示中"}
+                ? `ヒント：${mosaic ? "鮮明にする" : "縮小する"}（${Math.round(HINT_MULTIPLIERS[hints + 1] * 100)}%）`
+                : mosaic ? "元の写真を表示中" : "全体を表示中"}
             </button>
           </div>
         )}
@@ -363,6 +409,7 @@ function Scoreboard({
       <div className="scoreboard">
         {rows.map((p, i) => {
           const r = game.results[p.id];
+          const correct = game.phase === "finished" ? correctCount(game, p.id) : null;
           const online = players.some((x) => x.id === p.id);
           return (
             <div className="score-row" key={p.id}>
@@ -373,6 +420,7 @@ function Scoreboard({
                 {answeredOnly && game.answers[p.id] && <span className="tag">回答済み</span>}
               </span>
               <span>
+                {correct !== null && <span className="badge ok">{correct}/{game.totalRounds}問正解</span>}
                 {showRound && r && (
                   <>
                     <span className={`badge ${r.makerOk ? "ok" : "ng"}`}>メーカー</span>{" "}
@@ -393,8 +441,49 @@ function Scoreboard({
 
 /* ---------------- 結果 ---------------- */
 
+function AnswerReview({ game, players, playerId }: { game: GameState; players: Player[]; playerId: string }) {
+  const history = game.review;
+  if (!history || !Object.keys(history).length) return null;
+
+  return (
+    <section className="panel">
+      <h2>問題ごとの答え合わせ</h2>
+      <p className="muted small">メーカーと車名の両方が合っていると1問正解です。</p>
+      {game.participants.map((player) => {
+        const correct = correctCount(game, player.id);
+        return (
+          <details key={player.id} className="answer-review" open={player.id === playerId || game.participants.length === 1}>
+            <summary>
+              {nameOf(game, players, player.id)}{correct !== null && ` ・ ${correct}/${game.totalRounds}問正解`}
+            </summary>
+            <ol>
+              {game.questions.map((question, index) => {
+                const answer = history[index]?.[player.id];
+                if (!answer) return null;
+                const unanswered = answer.maker === null && answer.model === null;
+                const right = answer.makerOk && answer.modelOk;
+                return (
+                  <li key={question.car.id}>
+                    <strong>{question.car.maker} {question.car.model}</strong>{" "}
+                    <span className={`badge ${right ? "ok" : "ng"}`}>
+                      {right ? "正解" : unanswered ? "未回答" : answer.makerOk ? "車名違い" : answer.modelOk ? "メーカー違い" : "両方違い"}
+                    </span>
+                    {!right && !unanswered && (
+                      <div className="muted small">回答：{answer.maker ?? "未選択"} ／ {answer.model ?? "未選択"}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </details>
+        );
+      })}
+    </section>
+  );
+}
+
 export function Finished({ room }: { room: Room }) {
-  const { game, players, isHost } = room;
+  const { game, players, isHost, me } = room;
   const coop = game.mode === "coop";
   const sorted = [...game.participants].sort((a, b) => (game.scores[b.id] ?? 0) - (game.scores[a.id] ?? 0));
   const winner = sorted[0];
@@ -424,10 +513,11 @@ export function Finished({ room }: { room: Room }) {
         )}
         <Scoreboard game={game} players={players} showRound={false} answeredOnly={false} />
       </section>
+      <AnswerReview game={game} players={players} playerId={me.id} />
       <section className="panel row">
         {isHost ? (
           <>
-            <button className="primary" onClick={() => room.start(game.mode, game.totalRounds)}>
+            <button className="primary" onClick={() => room.start(game.mode, game.totalRounds, game.photoMode)}>
               同じ設定でもう一度
             </button>
             <button onClick={room.toLobby}>設定を変える</button>
