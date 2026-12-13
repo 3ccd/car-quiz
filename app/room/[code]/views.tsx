@@ -7,6 +7,7 @@ import {
   MAX_HINTS,
   MAX_PLAYERS,
   QUESTION_MS,
+  REACTIONS,
   ZOOM_LEVELS,
   type GameState,
   type Mode,
@@ -19,7 +20,28 @@ type Room = ReturnType<typeof useRoom>;
 
 const MODE_LABEL: Record<Mode, string> = { versus: "対戦", coop: "協力" };
 const PHOTO_LABEL: Record<PhotoMode, string> = { zoom: "ズーム", mosaic: "モザイク" };
-const MOSAIC_WIDTHS = [8, 16, 32] as const;
+const MOSAIC_WIDTHS = [32, 48, 72] as const;
+const REACTION_LABELS = ["いいね", "拍手", "笑い", "びっくり", "白熱"] as const;
+
+function Reactions({ room }: { room: Room }) {
+  if (room.isSolo || room.players.length < 2) return null;
+  return (
+    <div className="reaction-bar">
+      <div role="group" aria-label="リアクション" className="reaction-buttons">
+        {REACTIONS.map((emoji, index) => (
+          <button key={emoji} type="button" aria-label={REACTION_LABELS[index]} onClick={() => room.react(emoji)}>
+            {emoji}
+          </button>
+        ))}
+      </div>
+      <div className="reaction-feed" role="status" aria-live="polite">
+        {Object.values(room.reactions).map(({ playerId, emoji, name }) => (
+          <span className="tag" key={playerId}>{emoji} {name}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
 const ROUND_OPTIONS = [5, 10, 15];
 
 function useNow(intervalMs = 200) {
@@ -87,6 +109,7 @@ export function Lobby({ room, code }: { room: Room; code: string }) {
             </li>
           ))}
         </ul>
+        <Reactions room={room} />
       </section>
 
       <section className="panel">
@@ -294,7 +317,7 @@ export function QuestionView({ room }: { room: Room }) {
         <div style={{ width: `${revealed ? 0 : (remain / QUESTION_MS) * 100}%` }} />
       </div>
 
-      <div className="photo catalog-photo">
+      <div className="photo catalog-photo round-photo">
         {mosaicWidth !== undefined ? <MosaicPhoto src={photo} width={mosaicWidth} /> : (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -333,21 +356,50 @@ export function QuestionView({ room }: { room: Room }) {
         </div>
       )}
 
-      <div className="label">メーカー</div>
-      {renderChoices("maker", q.makerChoices, maker)}
-      <div className="label">車名</div>
-      {renderChoices("model", q.modelChoices, model)}
-
-      {!revealed && isParticipant && (
-        <div style={{ marginTop: 16 }} className="row">
-          <button className="primary" disabled={!!myAnswer || !maker || !model} onClick={() => room.answer(maker, model, hints)}>
-            {myAnswer ? "回答しました" : "回答する"}
-          </button>
-          {myAnswer && <span className="muted small">ほかの人の回答を待っています…</span>}
+      {q.choices ? (
+        <div className="choices paired-choices" role="group" aria-label="車種を選んで回答">
+          {q.choices.map((choice) => {
+            const pressed = myAnswer?.maker === choice.maker && myAnswer.model === choice.model;
+            const mates = matesOn("model", choice.model);
+            return (
+              <button
+                key={choice.model}
+                type="button"
+                className={choiceClass("model", choice.model)}
+                aria-pressed={pressed}
+                aria-disabled={locked}
+                onClick={() => {
+                  if (!locked) room.answer(choice.maker, choice.model, hints);
+                }}
+              >
+                <span className="choice-maker">{choice.maker}</span>
+                <strong>{choice.model}</strong>
+                {mates.length > 0 && (
+                  <span className="mates">
+                    {mates.map((name) => <span key={name} className="mate">{name}</span>)}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
+      ) : (
+        <>
+          <div className="label">メーカー</div>
+          {renderChoices("maker", q.makerChoices, maker)}
+          <div className="label">車名</div>
+          {renderChoices("model", q.modelChoices, model)}
+          {!locked && (
+            <button className="primary" disabled={!maker || !model} onClick={() => room.answer(maker, model, hints)}>
+              回答する
+            </button>
+          )}
+        </>
       )}
+      {!revealed && myAnswer && <p className="muted small" role="status">回答しました。ほかの人の回答を待っています…</p>}
       {!isParticipant && <p className="muted">観戦中です。次のゲームから参加できます。</p>}
 
+      <Reactions room={room} />
       <section className="panel">
         <Scoreboard game={game} players={players} showRound={revealed} answeredOnly={!revealed} />
       </section>
@@ -512,6 +564,7 @@ export function Finished({ room }: { room: Room }) {
           )
         )}
         <Scoreboard game={game} players={players} showRound={false} answeredOnly={false} />
+        <Reactions room={room} />
       </section>
       <AnswerReview game={game} players={players} playerId={me.id} />
       <section className="panel row">
