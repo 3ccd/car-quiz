@@ -7,11 +7,13 @@ import {
   type Car,
   type GameState,
   type Mode,
+  type PhotoMode,
   type Player,
   type Question,
   type RoundResult,
 } from "./types";
 import { fallbackCrops } from "./photos";
+import { similarity } from "./carChoices";
 
 export const MAKER_POINTS = 100;
 export const MODEL_POINTS = 200;
@@ -27,41 +29,40 @@ export function shuffle<T>(items: readonly T[]): T[] {
   return a;
 }
 
-function unique<T>(items: T[]): T[] {
-  return [...new Set(items)];
-}
-
-/** 正解を含む4つの選択肢を作る。候補が足りないときは少なくなる */
-function pickChoices(correct: string, preferred: string[], others: string[]): string[] {
-  const pool = unique([...shuffle(preferred), ...shuffle(others)]).filter((c) => c !== correct);
-  return shuffle([correct, ...pool.slice(0, 3)]);
-}
-
 export function makeQuestions(cars: Car[], rounds: number): Question[] {
-  const makers = unique(cars.map((c) => c.maker));
-  return shuffle(cars)
-    .slice(0, rounds)
-    .map((car) => {
-      // 車名の選択肢には、同じメーカーの別の車種を優先して混ぜる(車名の選択肢からメーカーが推測できないように)
-      const sameMaker = cars.filter((c) => c.maker === car.maker).map((c) => c.model);
-      const otherModels = cars.filter((c) => c.maker !== car.maker).map((c) => c.model);
-      const [crop] = shuffle(fallbackCrops(car.imageUrl));
-      return {
-        car,
-        crop,
-        makerChoices: pickChoices(car.maker, [], makers),
-        modelChoices: pickChoices(car.model, sameMaker.slice(0, 2), otherModels),
-        // 詳細写真が取れない場合は、カタログの代表写真で出題する。
-        focusX: crop.x,
-        focusY: crop.y,
-      };
+  if (rounds < 1) return [];
+  const questions: Question[] = [];
+  for (const car of shuffle(cars)) {
+    const options = [car];
+    const candidates = shuffle(cars)
+      .map((candidate) => ({ candidate, score: similarity(car, candidate) }))
+      .filter(({ score }) => score > 0)
+      .sort((a, b) => b.score - a.score);
+    for (const { candidate } of candidates) {
+      if (options.some((option) => option.maker === candidate.maker || option.model === candidate.model)) continue;
+      options.push(candidate);
+      if (options.length === 4) break;
+    }
+    if (options.length !== 4) continue;
+    const [crop] = shuffle(fallbackCrops(car.imageUrl));
+    questions.push({
+      car,
+      crop,
+      makerChoices: shuffle(options.map((option) => option.maker)),
+      modelChoices: shuffle(options.map((option) => option.model)),
+      focusX: crop.x,
+      focusY: crop.y,
     });
+    if (questions.length >= rounds) break;
+  }
+  return questions;
 }
 
 export function initialState(): GameState {
   return {
     phase: "lobby",
     mode: "versus",
+    photoMode: "zoom",
     totalRounds: 10,
     round: 0,
     questions: [],
@@ -69,6 +70,7 @@ export function initialState(): GameState {
     answers: {},
     selections: {},
     results: {},
+    review: {},
     scores: {},
     coopBonus: 0,
     teamHints: 0,
@@ -79,13 +81,14 @@ export function initialState(): GameState {
 
 export function startGame(
   prev: GameState,
-  opts: { mode: Mode; questions: Question[]; players: Player[]; now: number },
+  opts: { mode: Mode; photoMode?: PhotoMode; questions: Question[]; players: Player[]; now: number },
 ): GameState {
   const { questions } = opts;
   return {
     ...initialState(),
     phase: "question",
     mode: opts.mode,
+    photoMode: opts.photoMode ?? "zoom",
     totalRounds: questions.length,
     questions,
     participants: opts.players,
@@ -155,6 +158,12 @@ function reveal(s: GameState, now: number, activeIds: Set<string>): GameState {
     ...s,
     phase: "reveal",
     results,
+    review: {
+      ...s.review,
+      [s.round]: Object.fromEntries(s.participants.map(({ id }) => [
+        id, { ...results[id], maker: s.answers[id]?.maker ?? null, model: s.answers[id]?.model ?? null },
+      ])),
+    },
     scores,
     coopBonus,
     deadline: now + REVEAL_MS,
@@ -189,7 +198,13 @@ export function tick(s: GameState, now: number, activeIds: Set<string>): GameSta
 }
 
 export function backToLobby(s: GameState): GameState {
-  return { ...initialState(), mode: s.mode, totalRounds: s.totalRounds, version: s.version + 1 };
+  return { ...initialState(), mode: s.mode, photoMode: s.photoMode, totalRounds: s.totalRounds, version: s.version + 1 };
+}
+
+export function correctCount(game: GameState, playerId: string): number | null {
+  const rounds = Object.values(game.review ?? {});
+  if (rounds.length !== game.totalRounds) return null;
+  return rounds.filter((round) => round[playerId]?.makerOk && round[playerId]?.modelOk).length;
 }
 
 export function teamScore(s: GameState): number {

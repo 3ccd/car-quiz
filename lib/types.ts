@@ -29,6 +29,7 @@ export type Question = {
 };
 
 export type Mode = "versus" | "coop";
+export type PhotoMode = "zoom" | "mosaic";
 
 export type Player = {
   id: string;
@@ -41,7 +42,7 @@ export type Answer = {
   model: string | null;
   /** 回答に使ったミリ秒 */
   elapsedMs: number;
-  /** 使ったヒント(縮小)の回数 */
+  /** 使ったヒントの回数 */
   hints: number;
 };
 
@@ -54,9 +55,15 @@ export type RoundResult = {
 
 export type Phase = "lobby" | "question" | "reveal" | "finished";
 
+export type ReviewedAnswer = RoundResult & {
+  maker: string | null;
+  model: string | null;
+};
+
 export type GameState = {
   phase: Phase;
   mode: Mode;
+  photoMode?: PhotoMode;
   totalRounds: number;
   round: number; // 0始まり
   questions: Question[];
@@ -65,6 +72,7 @@ export type GameState = {
   /** 協力モードで仲間に見せる、回答前の選択中の内容 */
   selections: Record<string, { maker: string | null; model: string | null }>;
   results: Record<string, RoundResult>;
+  review?: Record<number, Record<string, ReviewedAnswer>>;
   scores: Record<string, number>;
   coopBonus: number;
   /** 協力モードで、チームで共有しているヒントの回数(問題ごとにリセット) */

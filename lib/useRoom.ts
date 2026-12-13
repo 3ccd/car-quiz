@@ -6,7 +6,7 @@ import { chooseCatalogCrop, loadCars } from "./cars";
 import { addTeamHint, backToLobby, initialState, makeQuestions, startGame, submitAnswer, tick, updateSelection } from "./game";
 import { roomMembers } from "./players";
 import { getSupabase } from "./supabase";
-import { QUESTION_MS, type Answer, type GameState, type Mode, type Player } from "./types";
+import { QUESTION_MS, type Answer, type GameState, type Mode, type PhotoMode, type Player } from "./types";
 
 export type RoomStatus = "connecting" | "ready" | "full" | "error" | "no-supabase";
 
@@ -157,7 +157,7 @@ export function useRoom(code: string, me: Player) {
   }, [isHost, commit]);
 
   const start = useCallback(
-    async (mode: Mode, rounds: number) => {
+    async (mode: Mode, rounds: number, photoMode: PhotoMode = "zoom") => {
       if (!isHostRef.current || startingRef.current) return;
       startingRef.current = true;
       setError(null);
@@ -167,11 +167,17 @@ export function useRoom(code: string, me: Player) {
           setError("車のデータが4台以上必要です。データ登録スクリプトを実行してください。");
           return;
         }
-        const questions = await Promise.all(makeQuestions(cars, rounds).map(chooseCatalogCrop));
+        const deck = makeQuestions(cars, rounds);
+        if (!deck.length) {
+          setError("似た車種で4択を作れる問題がありません。");
+          return;
+        }
+        const questions = photoMode === "mosaic" ? deck : await Promise.all(deck.map(chooseCatalogCrop));
         if (!isHostRef.current) return;
         commit(
           startGame(gameRef.current, {
             mode,
+            photoMode,
             questions,
             players: playersRef.current,
             now: Date.now(),
