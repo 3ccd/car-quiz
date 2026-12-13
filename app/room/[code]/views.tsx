@@ -148,11 +148,16 @@ export function QuestionView({ room }: { room: Room }) {
   const [maker, setMaker] = useState<string | null>(null);
   const [model, setModel] = useState<string | null>(null);
   const [soloHints, setSoloHints] = useState(0);
+  const [alternateFailed, setAlternateFailed] = useState(false);
 
   // 次の問題の写真を先に読み込んでおく
   useEffect(() => {
     const next = game.questions[game.round + 1];
-    if (next) new Image().src = next.car.imageUrl;
+    if (next) {
+      const image = new Image();
+      image.referrerPolicy = "no-referrer";
+      image.src = next.crop?.imageUrl ?? next.car.imageUrl;
+    }
   }, [game.questions, game.round]);
 
   if (!q) return null;
@@ -169,6 +174,10 @@ export function QuestionView({ room }: { room: Room }) {
   // 答え合わせ中と観戦中は全体を見せる
   const zoom = revealed || !isParticipant ? 1 : ZOOM_LEVELS[hints];
   const canHint = !locked && hints < MAX_HINTS;
+  const photo = revealed || alternateFailed ? q.car.imageUrl : q.crop?.imageUrl ?? q.car.imageUrl;
+  const focusX = alternateFailed ? 0.31 : q.focusX ?? 0.5;
+  const focusY = alternateFailed ? 0.51 : q.focusY ?? 0.5;
+  const center = (coordinate: number) => Math.max(1 - zoom, Math.min(0, 0.5 - coordinate * zoom)) * 100;
 
   const choose = (kind: "maker" | "model", value: string) => {
     if (locked) return;
@@ -242,14 +251,18 @@ export function QuestionView({ room }: { room: Room }) {
         <div style={{ width: `${revealed ? 0 : (remain / QUESTION_MS) * 100}%` }} />
       </div>
 
-      <div className="photo">
+      <div className="photo catalog-photo">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={q.car.imageUrl}
+          src={photo}
           alt="出題中の車の写真"
+          referrerPolicy="no-referrer"
+          onError={() => {
+            if (photo !== q.car.imageUrl) setAlternateFailed(true);
+          }}
           style={{
-            transform: `scale(${zoom})`,
-            transformOrigin: `${(q.focusX ?? 0.5) * 100}% ${(q.focusY ?? 0.5) * 100}%`,
+            transform: `translate(${center(focusX)}%, ${center(focusY)}%) scale(${zoom})`,
+            transformOrigin: "0 0",
           }}
         />
         {!revealed && isParticipant && (
