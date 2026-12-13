@@ -185,6 +185,27 @@ button.toggle[aria-pressed="true"] {
   aspect-ratio: 4 / 3;
 }
 
+.photo .mosaic-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.answer-review {
+  padding-block: .6rem;
+  border-top: 1px solid currentColor;
+}
+
+.answer-review summary {
+  cursor: pointer;
+}
+
+.answer-review li {
+  margin-block: .65rem;
+}
+
 .hint-bar {
   position: absolute;
   left: 8px;
