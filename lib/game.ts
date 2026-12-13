@@ -45,9 +45,11 @@ export function makeQuestions(cars: Car[], rounds: number): Question[] {
     }
     if (options.length !== 4) continue;
     const [crop] = shuffle(fallbackCrops(car.imageUrl));
+    const choices = shuffle(options.map(({ maker, model }) => ({ maker, model })));
     questions.push({
       car,
       crop,
+      choices,
       makerChoices: shuffle(options.map((option) => option.maker)),
       modelChoices: shuffle(options.map((option) => option.model)),
       focusX: crop.x,

@@ -23,6 +23,7 @@ export type Question = {
   crop?: Crop;
   makerChoices: string[];
   modelChoices: string[];
+  choices?: Pick<Car, "maker" | "model">[];
   /** 拡大表示の中心(0〜1)。全員同じ位置を見る */
   focusX: number;
   focusY: number;
@@ -30,6 +31,8 @@ export type Question = {
 
 export type Mode = "versus" | "coop";
 export type PhotoMode = "zoom" | "mosaic";
+export const REACTIONS = ["👍", "👏", "😂", "😮", "🔥"] as const;
+export type Reaction = (typeof REACTIONS)[number];
 
 export type Player = {
   id: string;

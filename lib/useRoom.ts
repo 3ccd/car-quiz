@@ -6,7 +6,7 @@ import { chooseCatalogCrop, loadCars } from "./cars";
 import { addTeamHint, backToLobby, initialState, makeQuestions, startGame, submitAnswer, tick, updateSelection } from "./game";
 import { roomMembers } from "./players";
 import { getSupabase } from "./supabase";
-import { QUESTION_MS, type Answer, type GameState, type Mode, type PhotoMode, type Player } from "./types";
+import { QUESTION_MS, REACTIONS, type Answer, type GameState, type Mode, type PhotoMode, type Player, type Reaction } from "./types";
 
 export type RoomStatus = "connecting" | "ready" | "full" | "error" | "no-supabase";
 
@@ -16,6 +16,8 @@ type StatePayload = { state: Omit<GameState, "deadline">; remainingMs: number };
 type AnswerPayload = { playerId: string; answer: Answer };
 type HintPayload = { playerId: string };
 type SelectPayload = { playerId: string; maker: string | null; model: string | null };
+type ReactionPayload = { playerId: string; emoji: Reaction };
+type VisibleReaction = ReactionPayload & { name: string };
 
 export function useRoom(code: string, me: Player) {
   const isSolo = code === SOLO_CODE;
@@ -24,14 +26,41 @@ export function useRoom(code: string, me: Player) {
   const [players, setPlayers] = useState<Player[]>([]);
   const [game, setGame] = useState<GameState>(initialState);
   const [error, setError] = useState<string | null>(null);
+  const [reactions, setReactions] = useState<Record<string, VisibleReaction>>({});
 
   const gameRef = useRef<GameState>(game);
   const channelRef = useRef<RealtimeChannel | null>(null);
   const playersRef = useRef<Player[]>([]);
   const startingRef = useRef(false);
+  const reactionTimers = useRef(new Map<string, { receivedAt: number; timer: ReturnType<typeof setTimeout> }>());
   const isHost = players[0]?.id === me.id;
   const isHostRef = useRef(isHost);
   isHostRef.current = isHost;
+
+  const displayReaction = useCallback((payload: ReactionPayload | undefined) => {
+    if (!payload || !REACTIONS.includes(payload.emoji)) return false;
+    const player = playersRef.current.find((member) => member.id === payload.playerId);
+    if (!player) return false;
+    const now = Date.now();
+    const active = reactionTimers.current.get(player.id);
+    if (active && now - active.receivedAt < 650) return false;
+    if (active) clearTimeout(active.timer);
+    setReactions((current) => ({ ...current, [player.id]: { ...payload, name: player.name } }));
+    const timer = setTimeout(() => {
+      reactionTimers.current.delete(player.id);
+      setReactions(({ [player.id]: expired, ...remaining }) => remaining);
+    }, 3_000);
+    reactionTimers.current.set(player.id, { receivedAt: now, timer });
+    return true;
+  }, []);
+
+  const react = useCallback((emoji: Reaction) => {
+    const channel = channelRef.current;
+    const payload: ReactionPayload = { playerId: me.id, emoji };
+    if (channel && displayReaction(payload)) {
+      void channel.send({ type: "broadcast", event: "reaction", payload });
+    }
+  }, [displayReaction, me.id]);
 
   const broadcastState = useCallback((s: GameState) => {
     const ch = channelRef.current;
@@ -121,6 +150,9 @@ export function useRoom(code: string, me: Player) {
         const p = payload as SelectPayload;
         commit(updateSelection(gameRef.current, p.playerId, { maker: p.maker, model: p.model }));
       })
+      .on("broadcast", { event: "reaction" }, ({ payload }) => {
+        if (!left) displayReaction(payload as ReactionPayload | undefined);
+      })
       .subscribe(async (s) => {
         if (left) return;
         if (s === "SUBSCRIBED") {
@@ -138,13 +170,16 @@ export function useRoom(code: string, me: Player) {
         }
       });
 
+    const timers = reactionTimers.current;
     return () => {
       left = true;
       isHostRef.current = false;
       channelRef.current = null;
+      for (const { timer } of timers.values()) clearTimeout(timer);
+      timers.clear();
       void supabase.removeChannel(channel);
     };
-  }, [code, isSolo, me, broadcastState, commit]);
+  }, [code, isSolo, me, broadcastState, commit, displayReaction]);
 
   // ホストは時間切れ・全員回答を監視して進行させる
   useEffect(() => {
@@ -239,5 +274,5 @@ export function useRoom(code: string, me: Player) {
     if (isHostRef.current) commit(backToLobby(gameRef.current));
   }, [commit]);
 
-  return { status, error, me, players, isHost, game, start, answer, select, teamHint, toLobby };
+  return { status, error, me, players, isHost, isSolo, game, start, answer, select, teamHint, toLobby, react, reactions };
 }
