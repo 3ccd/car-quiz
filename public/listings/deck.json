@@ -5,7 +5,13 @@
     "model": "プリウス",
     "imageUrl": "/listings/218cce961dac014ec5f57609728b53567d97517840fa3eaf99e20cbf773ba9d1.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7329503300/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7329503300/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/2f50e2f050dfecd4f633e92b3acd24b23e232fc49c505b45d60c380434ebcf55.jpg"
+    }
   },
   {
     "id": "toyota/voxy",
@@ -21,7 +27,13 @@
     "model": "ハイエースバン",
     "imageUrl": "/listings/0eb051edfc22ecbf464b180f91a85c3b44931f358cc694f4e271355c789b66d9.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7537274660/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7537274660/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/fbd379216c18d0ec9c06e4cc11f473c73a6a6910ea420916fe43c26313507085.jpg"
+    }
   },
   {
     "id": "toyota/regius_ace",
@@ -37,7 +49,13 @@
     "model": "アルファード",
     "imageUrl": "/listings/aba064e2071a86c7c87d4be73a7b6dc5b6fd2fbbdcaa5b289b2f00d098aeb20b.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7447744835/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7447744835/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/a2589ef8d60ac3b4b65823a4444b2b8665cadbdc18ac6f68a7417c95fb6b2ff9.jpg"
+    }
   },
   {
     "id": "toyota/vellfire",
@@ -53,7 +71,13 @@
     "model": "シエンタ",
     "imageUrl": "/listings/d6f93a9eb3548ffd15beefb088aacf5286a92952743760246ee308f53edfbeb6.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7584761050/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7584761050/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/1a8ff583b7b3ae549e60353829369d03cca98d144b664142373a0e0a47cf9778.jpg"
+    }
   },
   {
     "id": "toyota/liteace_van",
@@ -69,7 +93,13 @@
     "model": "アクア",
     "imageUrl": "/listings/3caa5e4315ccf2525b5b692ecddec1e2e5c6a5cf8f59f33364ded4c2b11467d9.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7496766819/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7496766819/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.68,
+      "y": 0.5,
+      "imageUrl": "/listings/4b8cbb2e2b5a32a9162face7e04ba718699f0a488f10d692e554c38da87de19b.jpg"
+    }
   },
   {
     "id": "toyota/noah",
@@ -85,7 +115,13 @@
     "model": "ヴィッツ",
     "imageUrl": "/listings/bfed6db8f77f8068d66070026ce41aab90f7cc778ba3f4376cdcd5d3a499c970.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7543093420/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7543093420/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/247af7764ea534631787e6d443f1489846cb262d96d36f9aac9a299d40e823de.jpg"
+    }
   },
   {
     "id": "toyota/harrier",
@@ -101,7 +137,13 @@
     "model": "RAV4",
     "imageUrl": "/listings/c227d5bf310512aa80e3b7803d41b2a7d9047a3c433ea4035bb9450ca4508aab.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7373999793/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7373999793/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/11b766ef7ac1d88371a6a0ea11b67f112769e5d12a4015e6e24deb08f31ff68e.jpg"
+    }
   },
   {
     "id": "toyota/corolla",
@@ -117,7 +159,13 @@
     "model": "N-BOX",
     "imageUrl": "/listings/dc09264ea37358e7409263a410f6363acaed6ff8956eac7a7e0ffc283a9bc90e.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7506738465/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7506738465/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/664540c3f11031dd4565329a1660cedddf19baa4f1bac2d8c5f7f305e586a382.jpg"
+    }
   },
   {
     "id": "toyota/estima",
@@ -133,7 +181,13 @@
     "model": "ルーミー",
     "imageUrl": "/listings/a718ac42d20d2bf7da0425980725de7cedd9eeb1a8e6f4f6f40189e7ecb85529.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7366698387/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7366698387/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/2fafe579f2f73504ac16cfae7bc7bdd4b26623de49d86916ea51f0234f08a374.jpg"
+    }
   },
   {
     "id": "honda/fit",
@@ -149,7 +203,13 @@
     "model": "フリード",
     "imageUrl": "/listings/1bfea04bd4bb3a02c078731c69b97c81f5928bac026bc75b23149a37b6e6b990.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7507154998/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7507154998/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/cc0f3f098c394781143577728c16d8049345b2cc0b42ee3449554b94849fd0f2.jpg"
+    }
   },
   {
     "id": "honda/step_wgn",
@@ -165,7 +225,13 @@
     "model": "アコード",
     "imageUrl": "/listings/0ca3fa92b01fbafcb3571be7446ec8f2c892cd337188beb2a1a9862173cf55b3.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7553754887/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7553754887/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/79290743ec869eaa207befc54549b6a00fc335bcefb03f4fa6ea55f39049c786.jpg"
+    }
   },
   {
     "id": "honda/n_wgn",
@@ -181,7 +247,13 @@
     "model": "オデッセイ",
     "imageUrl": "/listings/6ca41280f45375a831faa62ea8e399018015e91d173a68ee62fbaaf8ee68026a.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7569698685/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7569698685/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/2a19f7ee9429ba2f07046c69a0dbd3f4842978878e1ea6f5cb9b9f917496a77f.jpg"
+    }
   },
   {
     "id": "honda/life",
@@ -197,7 +269,13 @@
     "model": "ヴェゼル",
     "imageUrl": "/listings/1919d5f1936b66709c2bc73340f4d7a601740e56370a255637b1631fd7aca383.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7567667583/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7567667583/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/3a1ef6b5e44f25d735d911a22d457219fa1033cadc47be74f72e23d06b539e33.jpg"
+    }
   },
   {
     "id": "honda/n_one",
@@ -213,7 +291,13 @@
     "model": "シビック",
     "imageUrl": "/listings/26eeeff52dedc1ac46a72325fde276ff8dda0119099192738033578f1d134697.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7318312627/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7318312627/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/04e39fff5b659b33f4f4171a85af8bd2da95ef46a0e991e07fba62469fa90308.jpg"
+    }
   },
   {
     "id": "honda/n-van",
@@ -229,7 +313,13 @@
     "model": "バモス",
     "imageUrl": "/listings/5fc878345d6e2dedbade9465911a09eb9721d3088347b705ddf596bc6d407853.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7569556596/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7569556596/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/f262c9507967c04480d46511b8cb0c5f3851b5ae6c11d9a60f231f0206544e2a.jpg"
+    }
   },
   {
     "id": "honda/civic_ferio",
@@ -245,7 +335,13 @@
     "model": "アクティバン",
     "imageUrl": "/listings/b15342fb42fc74cca50cfabd263d391f250a5b885391eb113801cf6ea63b690e.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7587206242/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7587206242/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/c13f65e15c6f9632a42d1128699851b7423883effc0fc9635d3e121e1131a8c3.jpg"
+    }
   },
   {
     "id": "honda/acty_truck",
@@ -261,7 +357,13 @@
     "model": "シャトル",
     "imageUrl": "/listings/54cc0af8b7dd60102c9490a5c53bd71976ff0c994a8c19f43f6d24d6dc59e2cb.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7546709090/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7546709090/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/179399a588f3ac0cf3095b0b76ab4f72317a2c345065640c40ff22471dbe5a1c.jpg"
+    }
   },
   {
     "id": "suzuki/spacia",
@@ -277,7 +379,13 @@
     "model": "エリシオン",
     "imageUrl": "/listings/65503a8ba647ab77b8fdf57c7e4aa093cf95d765746448fb489230ddec1c0308.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7169823995/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7169823995/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.68,
+      "y": 0.5,
+      "imageUrl": "/listings/30578732781dbcac6de408e7b49ff6b9d033f14915379255e5ff052baae94d07.jpg"
+    }
   },
   {
     "id": "suzuki/carry",
@@ -293,7 +401,13 @@
     "model": "ワゴンR",
     "imageUrl": "/listings/b8af9ad1219d0bf942238130bc6347c7b9c87728dd02840a805f305c55e580b7.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7373486005/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7373486005/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.68,
+      "y": 0.5,
+      "imageUrl": "/listings/df019cc0084d26a430c4da9d69a663f6340d89b49dddb36c406b65dd13fa1958.jpg"
+    }
   },
   {
     "id": "suzuki/every",
@@ -309,7 +423,13 @@
     "model": "ハスラー",
     "imageUrl": "/listings/30952ded4ce4afc2bed5026ceac2a8f2087ba7df4d1a1fdf91a5f1ce0c054612.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7543084372/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7543084372/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/986534dc39f7e60ed2be953b8c51d245a00206e8a5aa20ea0065290340a554fe.jpg"
+    }
   },
   {
     "id": "suzuki/alto",
@@ -325,7 +445,13 @@
     "model": "ジムニー",
     "imageUrl": "/listings/2c8259b8e2a3fe7aa942d6491fdd7210745c0e2a66f80a1a96d5238e028c21cb.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7584761179/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7584761179/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/fe6178ac3985df6892af79e454c6c3594a03fd59839367688c63bab6cb8364ba.jpg"
+    }
   },
   {
     "id": "suzuki/swift",
@@ -341,7 +467,13 @@
     "model": "ソリオ",
     "imageUrl": "/listings/9b60f12523c5f255c7a9de8aab5d562e3dcb390578e107470b0ff4a06f57ad36.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7538482262/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7538482262/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/3bb8f00b7fb1ae80ab2945d93c7417e206e38ac2ea26ac57450f4955cf9090a1.jpg"
+    }
   },
   {
     "id": "suzuki/alto_lapin",
@@ -357,7 +489,13 @@
     "model": "エブリイワゴン",
     "imageUrl": "/listings/3cf062b8f81f371cfb47ab9e40594aec66129293a351285f823269d3988f9c7d.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7586874747/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7586874747/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/9ca7796bb38d7bda1de4a2296b66f4fb9042d07809968f5e9a26add5c91c2c64.jpg"
+    }
   },
   {
     "id": "suzuki/escudo",
@@ -389,7 +527,13 @@
     "model": "ノート",
     "imageUrl": "/listings/1c501066acd9525d622d644b6658da89aba0df742be4995ec65339f8e766df33.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7522593428/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7522593428/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/682a678ed47761901382f89b44eee87207040defc74da0e15c8c6d923adce721.jpg"
+    }
   },
   {
     "id": "nissan/serena",
@@ -405,7 +549,13 @@
     "model": "ジムニーシエラ",
     "imageUrl": "/listings/7f7f841535e0440a231d71f0445293e542aa1286f767c146bda9f8701aae60c0.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7587041307/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7587041307/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/402498c4dfb9cbac3df2b143cde86374137d68fffa0e5ab3e606d9b007b46e2e.jpg"
+    }
   },
   {
     "id": "nissan/roox",
@@ -421,7 +571,13 @@
     "model": "デイズ",
     "imageUrl": "/listings/781c4239f9c8682f68dd7ee920ff8e6c26d9fc3fded7d3571b4c7a6156afd90c.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7442723908/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7442723908/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.68,
+      "y": 0.5,
+      "imageUrl": "/listings/61242ff2ec058d018b672db3b2fce922db8159b6654224cef96cfefc2ac38002.jpg"
+    }
   },
   {
     "id": "nissan/vanette",
@@ -437,7 +593,13 @@
     "model": "NV100クリッパー",
     "imageUrl": "/listings/481ad8e870bfe4c0dbba63bb66035fc084d8becc6adeb1a955f94763ee65ca77.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7522577187/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7522577187/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/44ef71bc8dd47c315d777a94ecc613cb705f3adf9bcaf921f628f43b1814cf04.jpg"
+    }
   },
   {
     "id": "nissan/wingroad",
@@ -453,7 +615,13 @@
     "model": "NV350キャラバン",
     "imageUrl": "/listings/10ea9df5d5f0a159d2a0236a99eb59968ae4fb95225253a361b1843eac8c3aa8.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7415462763/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7415462763/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/0f11203f0d627df0f14d83007e50773ae5501d7b7549c7d4391674c886c429a0.jpg"
+    }
   },
   {
     "id": "nissan/dayz_roox",
@@ -469,7 +637,13 @@
     "model": "ブルーバード",
     "imageUrl": "/listings/71a432e998fd63d29e6c51e3d13e1e5208f9e60e371bc785a12736607a9aba8f.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU6581869601/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU6581869601/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/3181a771a68ec52ad119bb2060910ade3e10cdc4e2e7e687a0b9cd5da5442a23.jpg"
+    }
   },
   {
     "id": "nissan/skyline",
@@ -485,7 +659,13 @@
     "model": "エルグランド",
     "imageUrl": "/listings/6f01f28ee69cef9f1108300dd2fe113864cbb84562862b0f205360322d1263f6.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7489987681/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7489987681/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.68,
+      "y": 0.5,
+      "imageUrl": "/listings/ef7e4a01aad72f6f72f65f5b9d8a59939691fd2dd74a4be3b480eccda11d396d.jpg"
+    }
   },
   {
     "id": "nissan/leaf",
@@ -501,7 +681,13 @@
     "model": "エクストレイル",
     "imageUrl": "/listings/adee23f128f32ccac1b9daf5472eeb23d100cddec1ce7263c788a1f71ff38ca5.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7464932073/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7464932073/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/0e0c71e7c20e682c0c468c0fb12ffe78fbc29236ff1c8b99b0ae428d425b8023.jpg"
+    }
   },
   {
     "id": "nissan/cube",
@@ -517,7 +703,13 @@
     "model": "マーチ",
     "imageUrl": "/listings/c6141de13cad5ad4728b4c73cb60b4de5c3f46789580a5bd266572db5b5f2959.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7509953766/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7509953766/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/de86f8981b2b9c0edfec676ebe57df62d2af0c321e2735f03206f42a17368443.jpg"
+    }
   },
   {
     "id": "daihatsu/move",
@@ -533,7 +725,13 @@
     "model": "ハイゼットトラック",
     "imageUrl": "/listings/c37a5511df1b5aba2f4745d23d1da3afab3da6531499df251bb54b2eb24bcf7b.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7546710369/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7546710369/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/3c52267d9c580a35fd8b85403385129cf1c9e59e88ec852875a56c37e12e0954.jpg"
+    }
   },
   {
     "id": "nissan/clipper_rio",
@@ -549,7 +747,13 @@
     "model": "タント",
     "imageUrl": "/listings/1d41b986036ee5c81c4e79285662cfb12818ecd23eea5e8a486406e1b2ff3f29.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7577971407/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7577971407/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/dbe879497ce1882124158a5cda37f8711fb92e79fd4dcd6c9badb55dd26a761a.jpg"
+    }
   },
   {
     "id": "daihatsu/mira",
@@ -565,7 +769,13 @@
     "model": "ハイゼットカーゴ",
     "imageUrl": "/listings/0249c6f060f620adde8fc7e3156368ffa3cd0e45ea8a3e620450a8ea5b8576cb.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7571765702/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7571765702/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/c24879c49010b2f16e32cb2ab6bf31d3f83ae33fcf2efc6414e7f8772c9813aa.jpg"
+    }
   },
   {
     "id": "daihatsu/move_canbus",
@@ -581,7 +791,13 @@
     "model": "アトレー",
     "imageUrl": "/listings/1836fb7aa7970278fb34369edaa78f42234725f4e7b67aca24199d2abd4545e0.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7473619202/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7473619202/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/fb6449e7b9bf196a2ebd1caa18e9dc0a740cc5dfe0d6878b65f28faa107e68e9.jpg"
+    }
   },
   {
     "id": "daihatsu/taft",
@@ -597,7 +813,13 @@
     "model": "ミライース",
     "imageUrl": "/listings/19876a4b3b9fb0f46e87098eec4eb9e84224220cd312b611221d6d424ca9f0d6.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7340505207/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7340505207/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.68,
+      "y": 0.5,
+      "imageUrl": "/listings/2044792fe672db745a027fb97be771e1895c8a16e512c0d5fb2187185271fcf1.jpg"
+    }
   },
   {
     "id": "daihatsu/wake",
@@ -613,7 +835,13 @@
     "model": "アトレーワゴン",
     "imageUrl": "/listings/968fdc7df594d6200c0fd9f0c2719bd85be3e1b59a98d4bacf67e25a0cef7718.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7380758218/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7380758218/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/ed2edec60a1d844ec718076c4aa89369ecdf8ac14077ef33096b80af20ba826e.jpg"
+    }
   },
   {
     "id": "daihatsu/cast",
@@ -629,7 +857,13 @@
     "model": "ブーン",
     "imageUrl": "/listings/5d57a21c025f81d436311f9e29a0a1665d3f7fc3b9293933a8407ac110d00182.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7541815573/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7541815573/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/fbb1c385d2db18f46ea41960b6551cbe98ea82b09a9e68d9cc8c0a95000c3c1a.jpg"
+    }
   },
   {
     "id": "mazda/cx-5",
@@ -645,7 +879,13 @@
     "model": "オプティ",
     "imageUrl": "/listings/560e1d51fbcc5bf1492e6db2ae8d0a74835b363e270000caa2642b3bd713f574.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7521566182/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7521566182/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/dacbd3711b325fbb2ec245b864e684431f5f311732a719055b80d1cb3a823d56.jpg"
+    }
   },
   {
     "id": "mazda/carol",
@@ -677,7 +917,13 @@
     "model": "ボンゴバン",
     "imageUrl": "/listings/c0e37280498a8b822e6f9b712d9fca474f35b6847494ea2b70de320b67e66f65.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7212759982/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7212759982/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/4c1c1c3137e65d1926bfb0a59cedab8060978648f9aad17e8f28104a56bb56f0.jpg"
+    }
   },
   {
     "id": "mazda/demio",
@@ -693,7 +939,13 @@
     "model": "ロードスター",
     "imageUrl": "/listings/99e8711f1d88709bb72bd88ef538e2fbe57b3bbe33e567da50756a0078169f21.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7372490570/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7372490570/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/3e28c9f35d46e3b238924d3b7357fb7c2137bd98bee7da991385a5d913ea62a4.jpg"
+    }
   },
   {
     "id": "mazda/mazda_3_fastback",
@@ -709,7 +961,13 @@
     "model": "スクラム",
     "imageUrl": "/listings/1ca4fba3ab2ba2935ad91fb3f9b7c91b30e6ceb77a407498cc7e8e0599a858e1.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7549644315/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7549644315/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/da33f32a46dd4f8844ac435ef50d0081cf35625605a8f5a951f6305d4e3856ff.jpg"
+    }
   },
   {
     "id": "mazda/flair_wagon",
@@ -725,7 +983,13 @@
     "model": "タイタン",
     "imageUrl": "/listings/be5601e883747f9d663d3b8751bf50b037efdc0dbe287238dca554dfdedc328b.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7584939877/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7584939877/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/8cd7c82476224bea009255bde5fcb3249b7fd65a456640a88ac245051003b754.jpg"
+    }
   },
   {
     "id": "mazda/bongo_track",
@@ -741,7 +1005,13 @@
     "model": "アクセラ",
     "imageUrl": "/listings/1f7bcccad920a4c448b89a6160cb15cc5ed9a98d623e8157418967444f348557.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7570538415/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7570538415/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/9d7208d2f732f6497b4dd97250711dc86e19776126c7435199e335bb9399360f.jpg"
+    }
   },
   {
     "id": "subaru/sambar_track",
@@ -757,7 +1027,13 @@
     "model": "レガシィツーリングワゴン",
     "imageUrl": "/listings/6e1a2605ee75842be5f3ab6b1dff87b6caa8245b5bc8f9082edded7a8e2cb7ac.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7261479949/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7261479949/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.68,
+      "y": 0.5,
+      "imageUrl": "/listings/60fc4ab81bcb47655aea4016b11c896a09972e20de470e1c0d3e3165a6e19b2d.jpg"
+    }
   },
   {
     "id": "mazda/cx-3",
@@ -773,7 +1049,13 @@
     "model": "フォレスター",
     "imageUrl": "/listings/113975ef9c2aa07ba00f8fa9db604148ee6df9f50c438de835215780ac6facae.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7569513867/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7569513867/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/bbc4eb75abad844c1add375675b1ad7fbe1716be1684985756340cde635723ba.jpg"
+    }
   },
   {
     "id": "subaru/sambar",
@@ -789,7 +1071,13 @@
     "model": "ステラ",
     "imageUrl": "/listings/08f12310eb613f5a0bfad59d77a03e64f9c12e6dc1421bd8d421f105f530ab26.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7458486950/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7458486950/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/bc8b229ae45328e881d85d645764e420220b597cf57ddcd8b2b47ef42d0befd9.jpg"
+    }
   },
   {
     "id": "subaru/levorg",
@@ -805,7 +1093,13 @@
     "model": "プレオ",
     "imageUrl": "/listings/61349e7c3c0077d649b56f1643ff56f02f3ae0a318ce54ebeb98e60bfddf3053.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7407551046/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7407551046/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/4b69ac71a27a4dc0c710c749eeac10fb6ae063a9da083117332cb757062fdb21.jpg"
+    }
   },
   {
     "id": "subaru/impreza_g4",
@@ -821,7 +1115,13 @@
     "model": "サンバーディアスワゴン",
     "imageUrl": "/listings/5106075ca8284a6276a3e80d8b3aeb7dbc019564a96fd2588e4d44341245039f.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7588844613/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7588844613/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/6d822e5c6de061c3859820651c90ed0b2661bcc56517d9ce664f137a10b8387f.jpg"
+    }
   },
   {
     "id": "subaru/legacy_b4",
@@ -837,7 +1137,13 @@
     "model": "レガシィアウトバック",
     "imageUrl": "/listings/7f5d6c9b557b125c14a17914dd65c658a627dbf7ce5ad5d1920b708fe3a67e01.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7290663018/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7290663018/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/1a73fefebb18dea7550baf0144b5117bdd00d7dd086027951363a1d5efea511e.jpg"
+    }
   },
   {
     "id": "subaru/vivio",
@@ -853,7 +1159,13 @@
     "model": "ミニカ",
     "imageUrl": "/listings/9c8baf9cb58a9ef46f6252e7a0c4df32b208d5665ee4c0ae90f9a2b9bde7a95d.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7543968801/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7543968801/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/07f7133a47dafb525933fa7a81231c476b0bb34970e731512dada6e936398893.jpg"
+    }
   },
   {
     "id": "subaru/sambar_van",
@@ -869,7 +1181,13 @@
     "model": "インプレッサスポーツ",
     "imageUrl": "/listings/59a529d2730aa082754ed7c50301e711e565e12a61a67e3df1ab5e8946c02c1f.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7462385958/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7462385958/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/c999054e8beb9657c432d5cae251b9959a0c786ebf199b309fa307755f804858.jpg"
+    }
   },
   {
     "id": "mitsubishi/delica",
@@ -901,7 +1219,13 @@
     "model": "ギャラン",
     "imageUrl": "/listings/00e0ade67824e1017ade93c43e80fa4c4f21aa5e7e165922be4d06a1606449d5.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU6981943403/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU6981943403/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/4d9a8771d67f82b768351661f9e14d5689906ef2516a4a7884dc23792650e21a.jpg"
+    }
   },
   {
     "id": "mitsubishi/minicab_track",
@@ -917,7 +1241,13 @@
     "model": "eKワゴン",
     "imageUrl": "/listings/dc1cc8fb7293ebfb9733754b533a3005898a1dae0cb0a06e6cf5622abcc3d4d4.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU6944686781/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU6944686781/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/56dae30b842daa8fcb3c59b858148d1e45f2a36ba3c767c332fc757fcee99f3b.jpg"
+    }
   },
   {
     "id": "mitsubishi/townbox",
@@ -933,7 +1263,13 @@
     "model": "デリカD：5",
     "imageUrl": "/listings/c444fc6870e571dfd076e74af12b53c4334a78e932d1da6237fd65655fd630bb.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7148823085/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7148823085/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/aae02ba4b5e38811d5a8088f7bc1a0eb27210bfe2252a49fbe83c70646e44f42.jpg"
+    }
   },
   {
     "id": "mitsubishi/pajero",
@@ -949,7 +1285,13 @@
     "model": "NX",
     "imageUrl": "/listings/9e688ab58a81c6f92a017a37cdca11e6b112272716782f61f8b50c936e48b409.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7439686472/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7439686472/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/dec501d5ef447293a0921ce2748ad928e1f47bab0d3050a7a99dd120a157ff11.jpg"
+    }
   },
   {
     "id": "mitsubishi/delica_space_gear",
@@ -965,7 +1307,13 @@
     "model": "デリカミニ",
     "imageUrl": "/listings/22f5bfe8a50a7486e9f8a8468daadf1b8ec57cb8c2ce042046f14549eff0bb70.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7369864884/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7369864884/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/048a8dbf413d47e7bc96ac5a599674d3e605b6a66ee66df7876a802d85871776.jpg"
+    }
   },
   {
     "id": "mitsubishi/ek_space",
@@ -981,7 +1329,13 @@
     "model": "GS",
     "imageUrl": "/listings/2ddaabbe6b746374caaea19c82ff7e8871c22fddaa794ce7dbcb1f984517d9c3.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7466905553/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7466905553/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/09b775610cead0340fa55c1f38f0c42ef4110797cd809e8e316f1a12ea3462ba.jpg"
+    }
   },
   {
     "id": "lexus/lexus_rx",
@@ -997,7 +1351,13 @@
     "model": "LS",
     "imageUrl": "/listings/83de03c12044933819bda6ca8c1e3025f995c0e81add4509de2a915822949759.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7577587617/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7577587617/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/abc0ed6ba81fd34e189fd5016ad7ac081cf613708e155bbf3879f3f2df3855f7.jpg"
+    }
   },
   {
     "id": "lexus/lexus_is",
@@ -1013,7 +1373,13 @@
     "model": "LBX",
     "imageUrl": "/listings/66710f825c26f70499b4b5fd9a6679e59096288b8b08f160bc1e56a4954bea11.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7311459091/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7311459091/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/450e6eb93598366391f8f86a10168f1e18ea64ffa960012f481286eb77509708.jpg"
+    }
   },
   {
     "id": "lexus/lexus_ux",
@@ -1029,7 +1395,13 @@
     "model": "ES",
     "imageUrl": "/listings/c0151e721f1c6590deb94e304d1e99a2e4a04339124140617f6c5d9634bb848d.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7579365479/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7579365479/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/59d0e61eecb04b8ccb44ca44bf21e3df48bf607f9af0def0460c18c70f49755f.jpg"
+    }
   },
   {
     "id": "lexus/lexus_lc",
@@ -1045,7 +1417,13 @@
     "model": "LX",
     "imageUrl": "/listings/3f8c5432f4fc6dffba89c21b5c1f771087f75cb010334c69e8fdfae56ecb2663.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7580731587/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7580731587/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/9b3eff4edbd01a55bcb8ff8b14bd55f6442189caf42a7586d0e334db5b27e915.jpg"
+    }
   },
   {
     "id": "mercedes-benz/s_class",
@@ -1061,7 +1439,13 @@
     "model": "Cクラス",
     "imageUrl": "/listings/2a27927649deed014fa095f21a592483d6e592313309bb301638a025724c0d2e.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7369859794/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7369859794/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/67ae4dd32f47d1b7bc382f5d6ce10945d5ae6f25da1211b79b53ade13b53cf63.jpg"
+    }
   },
   {
     "id": "lexus/lexus_ct",
@@ -1077,7 +1461,13 @@
     "model": "Eクラス",
     "imageUrl": "/listings/2d9293d4fe14ad5a113bb6bd07223f01cf1c07117292357a5bb34fefe7a55fd2.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7532359350/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7532359350/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/0b4fb35b31c0d27ed6c9d0b8f6eef9d4f07bcd2bce5ae83e58861b210e54f206.jpg"
+    }
   },
   {
     "id": "lexus/lexus_rc",
@@ -1093,7 +1483,13 @@
     "model": "Cクラスワゴン",
     "imageUrl": "/listings/df00f58030c17e99e390ecadf8b0f3c72acfe859f11bca7ec9162f69156317b9.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7579024830/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7579024830/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/2cb93038610d1b9f98991e5d852d5ed476daac01bbbba8f210e43592f4166ab5.jpg"
+    }
   },
   {
     "id": "mercedes-benz/e_class_wgn",
@@ -1109,7 +1505,13 @@
     "model": "Vクラス",
     "imageUrl": "/listings/27a65b8df8dbe098fbaf5f5528276e7d8e78147e34e7afbc0dc306784555d000.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7531441821/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7531441821/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/bf31fdb38bf3a11980a4f0c11a15f650eb8c82365467c5d0df3e817135b581b1.jpg"
+    }
   },
   {
     "id": "mercedes-benz/glc",
@@ -1125,7 +1527,13 @@
     "model": "Aクラス",
     "imageUrl": "/listings/ccc3a943de11164211343f6cbc3f1ae24d96976a1133ae8f142961fd9596693e.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7579907043/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7579907043/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.68,
+      "y": 0.5,
+      "imageUrl": "/listings/ae3c2af3acc4835eb583c49d8154d936657649c181fc773827b53ff1e60bc588.jpg"
+    }
   },
   {
     "id": "mercedes-benz/cls_class",
@@ -1141,7 +1549,13 @@
     "model": "GLAクラス",
     "imageUrl": "/listings/9dd65fe2ad6e5085af6a76d49f9017404610a9a333afa6ec3373742298762f05.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7573933129/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7573933129/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.68,
+      "y": 0.5,
+      "imageUrl": "/listings/6eb0481fd3b6fe6d14c114006011c360bc516566fcc824df46f101f90c0617e3.jpg"
+    }
   },
   {
     "id": "mercedes-benz/b_class",
@@ -1157,7 +1571,13 @@
     "model": "CLAクラス",
     "imageUrl": "/listings/501f4608535574f96b34815890d635f544a28e53eadaf37b2469b52777aa1fe4.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7561624446/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7561624446/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.68,
+      "y": 0.5,
+      "imageUrl": "/listings/8d75c4cf5a0908bf7d195981904646e52a39cc56333da99103d915f310fc90dd.jpg"
+    }
   },
   {
     "id": "volkswagen/golf",
@@ -1173,7 +1593,13 @@
     "model": "ポロ",
     "imageUrl": "/listings/b4b7fb6d75db4ef179c7b746066db03b98b63e5db5b935c79a18df3944f5ada7.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7529831242/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7529831242/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/9c38a388fa4b1cfc088107a3ed97d9682d8e219d94c64ee537f2dec171011276.jpg"
+    }
   },
   {
     "id": "volkswagen/golf_variant",
@@ -1189,7 +1615,13 @@
     "model": "ティグアン",
     "imageUrl": "/listings/89a2b7da43370d104513c91c42233c964950d4c926627cf6a7941a42d670aae1.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7593017720/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7593017720/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/c5ca7925e0d62c17155b5b2def95870557c8fe146366376daabe3733a8fc2932.jpg"
+    }
   },
   {
     "id": "volkswagen/passat",
@@ -1205,7 +1637,13 @@
     "model": "ゴルフトゥーラン",
     "imageUrl": "/listings/41657586dee2b21cf9a5e0ac7c5e5b56951099fb02c8ba785d622d3de049d2bb.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7272852304/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7272852304/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/a75dbdf00e0d34428a0fb1e9d1345aa4ffd09ceb8c3449e8b98db7158aee3186.jpg"
+    }
   },
   {
     "id": "volkswagen/t_cross",
@@ -1221,7 +1659,13 @@
     "model": "パサートヴァリアント",
     "imageUrl": "/listings/957f92aa4b80665121cad6890e30debe9565d206607d2b32f46d2bbc320f9a26.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7555692645/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7555692645/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/347dfcd857e7a6bf878474a8eec1fecc72c5731b0f7149a58ef0bd31c5b41a7f.jpg"
+    }
   },
   {
     "id": "volkswagen/up",
@@ -1237,7 +1681,13 @@
     "model": "T-Roc",
     "imageUrl": "/listings/d071a4e28868ed49a759901bf503b994b365213c9282b55801d49fd77c72729e.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7499221902/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7499221902/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/f19f10d424257c91e79685210bfba852a776fe75276925792a6d0c88557c7f51.jpg"
+    }
   },
   {
     "id": "volkswagen/the_beetle",
@@ -1253,7 +1703,13 @@
     "model": "トゥアレグ",
     "imageUrl": "/listings/a6d8c87a127d1a64186a49df8f8847b557f5869b84460d310db1d35d2b1830bf.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7567670547/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7567670547/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/3c9549b24129473e6443ed5766e5b08e51a9e56e77554b121b0c5e9e482c5e9b.jpg"
+    }
   },
   {
     "id": "bmw/3_series_touring",
@@ -1269,7 +1725,13 @@
     "model": "5シリーズ",
     "imageUrl": "/listings/6b7c69c5d4ddeced0426e05b4c417b1348b4f4572e6986cb8c081599639aeff3.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7378477212/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7378477212/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/f2f7d1a6ca4db55a46e83c53aaf20baadc661df05d5897a6fc608bc0fcb94e2a.jpg"
+    }
   },
   {
     "id": "bmw/5_series_touring",
@@ -1285,7 +1747,13 @@
     "model": "7シリーズ",
     "imageUrl": "/listings/e8b134f5bad447fa8282cbe58e78e168eb43801b0ac8df7efdf39fee3eacd1c5.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7531986254/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7531986254/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/620f12850cd2f75b3b089ba58dd208f67371a57ef31ed27cbea2e124a185cda2.jpg"
+    }
   },
   {
     "id": "bmw/3_series",
@@ -1301,7 +1769,13 @@
     "model": "X3",
     "imageUrl": "/listings/0da4c4bc45e93c558865ee56eb3d4e98e49f623877c168fe3f2872f0180fd11d.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7458304275/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7458304275/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/b3e15af0affcca1b722b7ceca1b70401bb6c6315d6647f3b69daaca816e2c3bd.jpg"
+    }
   },
   {
     "id": "bmw/x1",
@@ -1317,7 +1791,13 @@
     "model": "X5",
     "imageUrl": "/listings/6017e3de7aaabaf0512b57a4e462612041f95c77f1785eb70f7658285abb8a67.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7546709615/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7546709615/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/c75929746a974a38b94c40a8f89798df4d506d8e4f910c7a4949865b88febee9.jpg"
+    }
   },
   {
     "id": "bmw/1_series",
@@ -1333,7 +1813,13 @@
     "model": "2シリーズアクティブツアラー",
     "imageUrl": "/listings/c3e62ca20947b35cef03b4692db90e946cd738f7317fa8c387eb2181bb96723c.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7467087166/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7467087166/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/1b77378110103ba57e8ee4d066ffb781aa024afa4df207b7c9b727b4ddecfac6.jpg"
+    }
   },
   {
     "id": "bmw/4_series_gran_coupe",
@@ -1349,7 +1835,13 @@
     "model": "ミニクラブマン",
     "imageUrl": "/listings/56230f1785d43b4448bd9e0d943672f7cc666fc7bb559134a9c58e16eda439a8.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7367839881/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7367839881/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/ebad3ce1fe5865a6baf6632c3964e24365a4178741faf9e6f626cdffa70253ca.jpg"
+    }
   },
   {
     "id": "bmw/3_series_coupe",
@@ -1365,7 +1857,13 @@
     "model": "ミニ",
     "imageUrl": "/listings/7ff8a120aa449e86dcf76b852a0885d5c3352ae5e462a6f6584f8364f6bc402e.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7364511093/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7364511093/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/9e598735ca00b619b63d43fcf0b15ab72452588ec304fc91e4aaa435d5589b22.jpg"
+    }
   },
   {
     "id": "mini/mni_convertible",
@@ -1381,7 +1879,13 @@
     "model": "ミニクロスオーバー",
     "imageUrl": "/listings/57a7dccb65fffec3d9348963c4bbf381bcb0dafa7fe3fe6dc72ccb67d4fa6c12.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7525536581/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7525536581/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/c5add86b5ed5a99bdbeef3a09be1af8bf8958278c4dde56d3ce56c08d934099b.jpg"
+    }
   },
   {
     "id": "mini/mini_paceman",
@@ -1413,7 +1917,13 @@
     "model": "A4",
     "imageUrl": "/listings/672cdc48dd546287ee56b1fac727f91864a5dcea503640ece5b8d756e0d103dd.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7593842934/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7593842934/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/8f702d36da44058631cd5c34d6ad8886ad5035990a8bd11695cd235de69cc1e1.jpg"
+    }
   },
   {
     "id": "audi/a4_avant",
@@ -1429,7 +1939,13 @@
     "model": "A6",
     "imageUrl": "/listings/e8ddd87aff04e42323d497f65a024843096c50c1e351daeff842782981e15a77.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7278850238/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7278850238/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/ffe171a4f6138fbbdb85fc25f0acac61da73e4393ba50a4ed9518fc4d65b5894.jpg"
+    }
   },
   {
     "id": "audi/a3_sports",
@@ -1445,7 +1961,13 @@
     "model": "A6アバント",
     "imageUrl": "/listings/c8cd084bf87ca42e76c6bcc1d1985c5cf4c433ba16314569af0fcc503f079513.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7529080647/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7529080647/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/6b207b4558cb0462f1fd48c6b44820fc1f1491cd1ad8ebd06ffb158248009ea6.jpg"
+    }
   },
   {
     "id": "audi/a8",
@@ -1461,7 +1983,13 @@
     "model": "Q3",
     "imageUrl": "/listings/d323a188b14cd97150c2a2edb9d8176e1da3bfc3a46a5d031777ad82280533a2.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7550618983/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7550618983/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/b060110badf25e46f56d97f0f3a5eee1b5a31bdb25c26daa9a6eadaa5436af80.jpg"
+    }
   },
   {
     "id": "audi/tt",
@@ -1477,7 +2005,13 @@
     "model": "Q7",
     "imageUrl": "/listings/8d7b8942d49c59de8183e3333164eff58da3314d2474953ee17a8a080bcb070c.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7454470173/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7454470173/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/4191a3b45ba04eb9f4cdcab3e3ca34172c88f8cad9bdd673e870a75f04a1a4d2.jpg"
+    }
   },
   {
     "id": "audi/q2",
@@ -1493,7 +2027,13 @@
     "model": "A3セダン",
     "imageUrl": "/listings/24720ee1c1416c68d23bb947c0cb7a054f5f438979860202c181b68b562c9b80.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7320969838/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7320969838/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/f4db1047a99e21df6d662bf227c8ad56d0573a3150bb7c8b54c65d5d272b2f08.jpg"
+    }
   },
   {
     "id": "porsche/911_serise",
@@ -1509,7 +2049,13 @@
     "model": "S4",
     "imageUrl": "/listings/0af94048965420cbe9774f347f71c9ee3a325d39ece2c177a914ac450e68ea15.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7584939363/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7584939363/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/a20b9717175e945169e909bfb616daaf536b7caf393983328986a6c692fb8d9f.jpg"
+    }
   },
   {
     "id": "porsche/911_serise_cabriolet",
@@ -1525,7 +2071,13 @@
     "model": "パナメーラ",
     "imageUrl": "/listings/b0d78a98822a168c742dc0ab22bdcab7ce0e4809b84446303ba46def55b8bf3f.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7508013552/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7508013552/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.68,
+      "y": 0.5,
+      "imageUrl": "/listings/da2bb42d51cee8955d5d979ef1cac1edf0c950dd0fce8cc64fb515ab896cadc1.jpg"
+    }
   },
   {
     "id": "porsche/718_cayman",
@@ -1541,7 +2093,13 @@
     "model": "カイエンクーペ",
     "imageUrl": "/listings/135ea6986ab5d4a844d86f8fb42a00c68237140bf4199e4aaf4f38d3fa884f57.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7420191597/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7420191597/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/4e7597653cd0fe6f40372c59b219602396070d424fb0912d779d86667fd77040.jpg"
+    }
   },
   {
     "id": "porsche/cayene",
@@ -1557,7 +2115,13 @@
     "model": "ボクスター",
     "imageUrl": "/listings/2cf2cfa6c13af112f0223d5a939497466dadb71798f096bf01bc3f6f34423916.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7570537909/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7570537909/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/ff5b85eecb2e579257e68132337727686ddb944b9e48ceda62b366d6e1bf359b.jpg"
+    }
   },
   {
     "id": "toyota/crown",
@@ -1575,7 +2139,13 @@
     "series": "247",
     "credit": "カーセンサー",
     "imageUrl": "/listings/7b6f263d4d01bac861ab80e96a0a57f527d471169c490ea4372008262668fb6b.jpg",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7210861093/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7210861093/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/2b12bc05c92fb5076af24f4e605301cbc95c5f6cd8c76e1e8873df5070109966.jpg"
+    }
   },
   {
     "id": "toyota/yaris",
@@ -1610,7 +2180,13 @@
     "model": "LBX",
     "imageUrl": "/listings/0d05ccafdab86035a5ce69e378bf37ff5db15453296792a4566fcb26ae02d2ef.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7515508161/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7515508161/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/3c08738a8996440c9f8d1c184c06cea9d2ee68a92c56a1ecae7a35b418189995.jpg"
+    }
   },
   {
     "id": "suzuki/hustler",
@@ -1626,7 +2202,13 @@
     "model": "Eクラス",
     "imageUrl": "/listings/90687a6f396fd2607d07b4edf1cb90c6f05faabe6d8cae0db540874d53e8f4be.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7570046375/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7570046375/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/0bac111d39a5035eec5a75eafe8a575f063da4a08b7a9504b56fac9fb5c9ade3.jpg"
+    }
   },
   {
     "id": "lexus/lexus_is",
@@ -1642,7 +2224,13 @@
     "model": "デイズルークス",
     "imageUrl": "/listings/0bd4b99f0009dd82c905471385b842421525f3a461052f3719e1dbf5c3d5e5c0.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7592260870/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7592260870/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/5f64a40c82b44576aaf7992e8ae445359b7b81a119290a63881dad4c965a1d7e.jpg"
+    }
   },
   {
     "id": "honda/acty",
@@ -1658,7 +2246,13 @@
     "model": "キャスト",
     "imageUrl": "/listings/b4afd6004d0dd627c98d4ee27dd9ac61cc2e632f23df7adc862f12ba17883e10.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7568025165/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7568025165/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/a9fc39f1c599ae57267bd01ac18b045138620a0022be08bce017bddbeef195c1.jpg"
+    }
   },
   {
     "id": "porsche/panamera",
@@ -1674,7 +2268,13 @@
     "model": "X1",
     "imageUrl": "/listings/6f899857ad7f5d96748a7984b91cd1e4e96b6982e520bfac9c6c44e8c150edba.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7490633949/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7490633949/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/ae4a5670c1dc2382498d6444fc47186ad295dd7484a031240ee860c9d52f5f5d.jpg"
+    }
   },
   {
     "id": "audi/tt",
@@ -1690,7 +2290,13 @@
     "model": "クリッパーリオ",
     "imageUrl": "/listings/7b5aebc94756dc9e80ddc034b3f1430d4e98156075348825253db1f5da88f468.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU6699704120/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU6699704120/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/f3f39971dbec23528947ae863737b80625e26bc0496fa976e5ab0ee5e400992f.jpg"
+    }
   },
   {
     "id": "honda/n_box",
@@ -1707,7 +2313,13 @@
     "series": "241",
     "credit": "カーセンサー",
     "imageUrl": "/listings/091bc3ca9c067fd709c7b575673b13b2f70b358a9fc78a412819b7516ef85ea3.jpg",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7496468022/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7496468022/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/f4f3946ba24b02b5905a190a1fb6e5dd0f34beecdb03d43b7484d6b3e1ca54c4.jpg"
+    }
   },
   {
     "id": "lexus/lexus_ls",
@@ -1723,7 +2335,13 @@
     "model": "T-Cross",
     "imageUrl": "/listings/3c73cc7c001186c95d0723f7ab8ef13257f5d6f86bcaa7e79013c18f62e0a6c9.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7529965975/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7529965975/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/d0a63080b8bf1b3d93ac964705b18ae74fada7f840363f7bdc510534cd4cf5cd.jpg"
+    }
   },
   {
     "id": "honda/civic_ferio",
@@ -1739,7 +2357,13 @@
     "model": "キューブ",
     "imageUrl": "/listings/b15da45e66d9b8da1700309e91dd234ca212e548e3f68404b8359165d14ee7f2.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7398623567/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7398623567/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/2c1e6fdd8b56a6d4fa0f70eaf50dc148fbd0a3d6ba1b8f4dd8702051977535e4.jpg"
+    }
   },
   {
     "id": "subaru/pleo",
@@ -1755,7 +2379,13 @@
     "model": "3シリーズクーペ",
     "imageUrl": "/listings/87094b0f6d9c9617b0bfd5bb2dbc44d1546cfd93e8d05d2be99aeff5b98d412f.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7234060304/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7234060304/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/f640c2f100f4113d8667a7955b9f907faead59ef4201e8520123f1c8044da9d9.jpg"
+    }
   },
   {
     "id": "audi/a6_avant",
@@ -1771,7 +2401,13 @@
     "model": "オデッセイ",
     "imageUrl": "/listings/ed298f81aa49c12df3ad726c8662173ec5e52193166adf57dde8e6add18cfbcb.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7404951576/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7404951576/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/3d82e93f726808408b17c47626b2c059e28b125883728b377a34569fc97f9984.jpg"
+    }
   },
   {
     "id": "suzuki/escudo",
@@ -1787,7 +2423,13 @@
     "model": "ジムニーシエラ",
     "imageUrl": "/listings/19c012b11bf9226278a049471d037752e7376794b1e44e2cc58006abb772afb0.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7543957632/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7543957632/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/feabddae40d67af669cfd71c218e7909fa8eb6f441fcb7bc0cc2237bc202d655.jpg"
+    }
   },
   {
     "id": "mercedes-benz/gla_class",
@@ -1803,7 +2445,13 @@
     "model": "ウェイク",
     "imageUrl": "/listings/eb6909ab36d75b97f648bb569df536a33bc1bc9ffa2036550b86d0f6954f0999.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7420198753/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7420198753/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.68,
+      "y": 0.5,
+      "imageUrl": "/listings/a593304d9e24212963bf004b7c52f7d3a170b070623e7fc15965886da784f391.jpg"
+    }
   },
   {
     "id": "mazda/roadster",
@@ -1819,7 +2467,13 @@
     "model": "ハイゼットトラック",
     "imageUrl": "/listings/15cb26dbaced6f93b1aad7c32251981ff5d49446aa04d37a1361b031acf56c9f.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7590945430/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7590945430/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/d1e55e6fa9439166bf19ee0c09ee6c7e99326e4979212d28bb43ec4bf1a1ed1f.jpg"
+    }
   },
   {
     "id": "mazda/carol",
@@ -1835,7 +2489,13 @@
     "model": "ティグアン",
     "imageUrl": "/listings/b279ff3a10f7668c8cfd57d472e4365e4eccfe61b72f341a3bfe4751032277c9.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7367364306/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7367364306/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/236e330024c63ea2010ed94e67429ed7b4f03c1087938afa06949c319ed61dd6.jpg"
+    }
   },
   {
     "id": "volkswagen/t_roc",
@@ -1851,7 +2511,13 @@
     "model": "Q3",
     "imageUrl": "/listings/0775e576234ad7910ff316d15b9b24afcec834c563ddcd02bc20e2a9507473b4.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7501582210/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7501582210/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/8c71c2f963f125a35992e9be9a6fe3ee5616478a716be2fcf0301cd46133f4fa.jpg"
+    }
   },
   {
     "id": "mini/mini_countryman",
@@ -1867,7 +2533,13 @@
     "model": "718ケイマン",
     "imageUrl": "/listings/0746b6dab4c112c0fd120a9a9a9d5496e4787c0434f56b228b6605ef1b921182.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7361733627/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7361733627/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/ca87d56c8189060762cc45f34949b069b7fcb54bad2f8778e0566b2c3c952db4.jpg"
+    }
   },
   {
     "id": "suzuki/every_wagon",
@@ -1883,7 +2555,13 @@
     "model": "X3",
     "imageUrl": "/listings/f615584aae7a25913b21f6499a4248b78990ffb47a97cdb78876e61e4956657e.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7486937643/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7486937643/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/3bbdb729782ce906a55859c30a89ab91da3af795fa9da4dd9fa42fdc149298a4.jpg"
+    }
   },
   {
     "id": "mazda/cx-5",
@@ -1899,7 +2577,13 @@
     "model": "NV100クリッパー",
     "imageUrl": "/listings/54dafc4321d32d5a08eca5b03222018f186d70e00c7ef9a6243aeadf645b6914.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7474236390/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7474236390/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/0c23f2fb325b82bf651b3fc0c2605e1e62aa15bcba4990a2006a0501de5daa1d.jpg"
+    }
   },
   {
     "id": "mitsubishi/ek_wagon",
@@ -1915,7 +2599,13 @@
     "model": "ノア",
     "imageUrl": "/listings/63d8d1aa586a827f3778e83b6cf29ae02a069bcc0674f3ee0b651eb6b465fdfe.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7587364199/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7587364199/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/b64ad98226fa6251a6c163619a17c887f19ec541ce2a41b25ebc1178c166eda7.jpg"
+    }
   },
   {
     "id": "volkswagen/the_beetle",
@@ -1931,7 +2621,13 @@
     "model": "Q7",
     "imageUrl": "/listings/ad36f26e31632a631d55efd7b7fbfdd6a5cf28d929d6dfbfac33d1379a0dfa29.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7384808916/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7384808916/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/2fe06a0c723c54ac9194e8219f894f77b90396529d88509b62446653f83812df.jpg"
+    }
   },
   {
     "id": "audi/a3_sports",
@@ -1947,7 +2643,13 @@
     "model": "ボンゴトラック",
     "imageUrl": "/listings/7db24de75e4ecede5069e211cd7e52d637f80ccaaa8a8146cc254c5c4b50caf2.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7584758853/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7584758853/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/200b669e737d657de0c38f0ea6d1468617c5132c30bc7daf40c60596dade2380.jpg"
+    }
   },
   {
     "id": "toyota/harrier",
@@ -1963,7 +2665,13 @@
     "model": "スクラム",
     "imageUrl": "/listings/5e77e30a4979a8c1a0714b010d9120a096cb01ba861dca03fd19038c78bc878a.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7361915914/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7361915914/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/7f302412d22c8737330a559eeda29c2f316c316925fcf9db5958ebe7b303035b.jpg"
+    }
   },
   {
     "id": "daihatsu/taft",
@@ -1980,7 +2688,13 @@
     "series": "247",
     "credit": "カーセンサー",
     "imageUrl": "/listings/c4b5a9560bfeb596e80a8fb359acf421f455045535eab94c1faa3d7eef50eab2.jpg",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7343848584/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7343848584/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/6a006cf70b2fa1b821ca459760affdcd983c11a086207f9a6329136efeec677d.jpg"
+    }
   },
   {
     "id": "bmw/4_series_gran_coupe",
@@ -1996,7 +2710,13 @@
     "model": "Sクラス",
     "imageUrl": "/listings/d4b0caedd0e3ef7dc7f4dc9715d4012304dc9f528814038286027ec1561c1006.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7556742116/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7556742116/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/400018c9a958fd6e8f475ba02afa4e6c2bc4434e62ff227dddb6679e8afbfc22.jpg"
+    }
   },
   {
     "id": "bmw/1_series",
@@ -2012,7 +2732,13 @@
     "model": "ヴィッツ",
     "imageUrl": "/listings/fb7235c0edbf706305fc0566052436d4ee98d6b5cd917e0580a39b7e2dad69d8.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7456740306/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7456740306/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/a379fc5a1be0fa95ee40a3a044bf4654034125704798d7efc739745c73314d3f.jpg"
+    }
   },
   {
     "id": "daihatsu/opti",
@@ -2028,7 +2754,13 @@
     "model": "CLAクラス",
     "imageUrl": "/listings/efbbe9ea7d08954b82aa43bc89adb07491d5fa650b98555efdc0fd4546c6a354.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7511694480/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7511694480/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/210b91c4cce436655c77504726c6f773f2470383a21084fd16a81641cc79d0f6.jpg"
+    }
   },
   {
     "id": "nissan/x-trail",
@@ -2044,7 +2776,13 @@
     "model": "エルグランド",
     "imageUrl": "/listings/d98007cb0c691cba2c10bd7489fcf9e92807424db92c78f6ca08274d33acdae9.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7462387303/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7462387303/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/757e7bc53dfdb2b34e19cf77068e249466b940bcde09c9705ad7b87b9abd203d.jpg"
+    }
   },
   {
     "id": "toyota/crown",
@@ -2061,7 +2799,13 @@
     "model": "ライトエースバン",
     "imageUrl": "/listings/82d7686727c84dbbb9eb7d62e053f146461bf940dd2d53453757d908e51ed10a.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7345915601/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7345915601/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/6a55dc4ad2f209a40f9fa6660c1d20302194f17ad5c84c9846b1a3dedcdc908b.jpg"
+    }
   },
   {
     "id": "suzuki/carry",
@@ -2077,7 +2821,13 @@
     "model": "RX",
     "imageUrl": "/listings/23c8bd567291f3e6cb62694fae688a4a394b2c654a6a8939c9be8b523a306992.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7544459705/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7544459705/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/013c8f229c6653ba69c286a1b78c583a6aa0ca8509de8b70d21826d3fabe6859.jpg"
+    }
   },
   {
     "id": "bmw/2_series_active_tourer",
@@ -2093,7 +2843,13 @@
     "model": "ミラ",
     "imageUrl": "/listings/5ad51f484b52699cbf6f41ace0bf59e6558d9affd2ee62344f42e20767b308e7.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7590289567/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7590289567/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/8e5ad1423862e7b0a3c898b0a19eb10e2e4105fcb9e28cd807ae382dcbb20ff9.jpg"
+    }
   },
   {
     "id": "porsche/cayene",
@@ -2109,7 +2865,13 @@
     "model": "シャトル",
     "imageUrl": "/listings/4b82057c8f5aea078fded3f083e17645725f4814812cdcef7e07049f43d43f25.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7519629573/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7519629573/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/fbdbdd396ccc96f8f98b4e211a42ddbac39a1c6ddc14b4a8202c50e1342b44d3.jpg"
+    }
   },
   {
     "id": "toyota/prius",
@@ -2125,7 +2887,13 @@
     "model": "UX",
     "imageUrl": "/listings/bf058f25fd02246549211a3f256b8aad8c3fae24466fd9d93b5ea766f29372de.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7568704783/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7568704783/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/95c5c7199193d2d77405f03ccc27de97a10e1ea0ba8ac3f32ffaeaff429f8346.jpg"
+    }
   },
   {
     "id": "daihatsu/move",
@@ -2141,7 +2909,13 @@
     "model": "サンバートラック",
     "imageUrl": "/listings/02f22b44d8a42815972675f79e9bcdad95e7ff05fc73d1138474586b0e2bb3b2.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7163613745/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7163613745/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/34bcc6ae01302105fa1328bcd837f7cc4cd1115cf5cf0c8cec3712fd750c9710.jpg"
+    }
   },
   {
     "id": "nissan/wingroad",
@@ -2157,7 +2931,13 @@
     "model": "デリカミニ",
     "imageUrl": "/listings/caa50652a8d475672ae39cede4a70c27881ba74396ae29d43fe56b3a3d270930.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7358933472/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7358933472/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/a835476274abe0c812288cc24d5920650f56265f04519e95f69f94a96fb1899d.jpg"
+    }
   },
   {
     "id": "suzuki/every",
@@ -2173,7 +2953,13 @@
     "model": "ノート",
     "imageUrl": "/listings/0154ad566b42ef76c19de34048d6b1cce4a5ff2ac4dc83fc658f37075726c1a5.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7361367435/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7361367435/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/0e93d81029c6b9684fd6490295703715a43f8076b3da2dccf1854a9470402436.jpg"
+    }
   },
   {
     "id": "mercedes-benz/v_class",
@@ -2189,7 +2975,13 @@
     "model": "アルト",
     "imageUrl": "/listings/99d1f464a37e72f4c6bab418098ad4f78fdf2478b1134b19c9303e065a86566e.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7540066392/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7540066392/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/edb97a741eefd03e847c62ab579b7dee6a2ec6ce3645d0707ab47c523eba5d30.jpg"
+    }
   },
   {
     "id": "mitsubishi/townbox",
@@ -2205,7 +2997,13 @@
     "model": "フレアワゴン",
     "imageUrl": "/listings/0bc9b474c243d6c934ee64cc1bbf36ae8b7f5cd047a7552d48c17f0100f6e764.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7558851621/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7558851621/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/f99ccb2d01fe3a1dd5e4d3cd30978d8c416efe9d68b1d67a1d3bce623cdd4be9.jpg"
+    }
   },
   {
     "id": "mitsubishi/galant",
@@ -2221,7 +3019,13 @@
     "model": "ランサー",
     "imageUrl": "/listings/040761e29ca38c1ab030fa21894c2a55058c6e6d235369137b2dec6d22dad4ec.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU6662389671/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU6662389671/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/529a617d269cdbed6861d456f9a6e98f0a3fb131fda2ca55c50a27eeb0dd8454.jpg"
+    }
   },
   {
     "id": "honda/elysion",
@@ -2237,7 +3041,13 @@
     "model": "フィット",
     "imageUrl": "/listings/285741bd9ecf35dc1bccc1cb7131ed9145b6b76ea6c5b955b725261e153cc4f0.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7404804414/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7404804414/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/e16f57f832789b512e06ca03250e5f4ed978899448913c2f4b7f7dfea513ad60.jpg"
+    }
   },
   {
     "id": "mazda/cx-3",
@@ -2253,7 +3063,13 @@
     "model": "デリカD：5",
     "imageUrl": "/listings/534741cf3df8d9982c7367b522f54ff06377d44473783167a2fb05751f0c5dc9.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7576449746/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7576449746/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/4c7c7bddcc6a928a1391fa17346fb4bf314e0fbeb3b860626235066e6998b9a3.jpg"
+    }
   },
   {
     "id": "honda/n_wgn",
@@ -2269,7 +3085,13 @@
     "model": "ヴェゼル",
     "imageUrl": "/listings/6f9fdbea047c0b34e030bdd9961595d49983dd2c818ea30af35447d6978fa0a2.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7318557927/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7318557927/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/6fad0001693d516be1ea185c4b9d7ab408aa8d53220356dd2b6b0d8084f12af2.jpg"
+    }
   },
   {
     "id": "volkswagen/passat_variant",
@@ -2285,7 +3107,13 @@
     "model": "サンバー",
     "imageUrl": "/listings/5d47d048fd8d611e5908661dfe638b896a4591fb70e27e3336685909a5a0a288.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7481290141/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7481290141/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/fdd4b82dd4deedfdf5fe638b1b4ae7222dff8b7f19767207dfc10b004accff4b.jpg"
+    }
   },
   {
     "id": "subaru/impreza_g4",
@@ -2301,7 +3129,13 @@
     "model": "デリカスペースギア",
     "imageUrl": "/listings/bd84cbdbb2333ed105f60f78b312e5296e42c5e34f8e08c2912c468aaf7bdaf8.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7140119249/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7140119249/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/289dabefd5131830f23e845fd4b9e6dddb3e9fa7d5319e17ad2e52b737949c14.jpg"
+    }
   },
   {
     "id": "mitsubishi/ek_space",
@@ -2317,7 +3151,13 @@
     "model": "ブーン",
     "imageUrl": "/listings/1a0690928931a3f10320e5b3adbd80f046fc724ceb519b10d36fe78668ba42fd.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7448588593/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7448588593/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.32,
+      "y": 0.5,
+      "imageUrl": "/listings/6f7847822f74314163e02546f8b835598e111e6148e0dd9f72870db9a8ff8004.jpg"
+    }
   },
   {
     "id": "toyota/vellfire",
@@ -2333,7 +3173,13 @@
     "model": "N-ONE",
     "imageUrl": "/listings/2ed7f131f9d0068a9be0630aeff3b9865f1335d203b6c8b55f158c4ffbf3788e.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7335263412/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7335263412/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/836bbb9cce70e33fd9c974280b32d6a142f7b9b669ad0cf4f07c7d2a284c1d5b.jpg"
+    }
   },
   {
     "id": "mercedes-benz/a_class",
@@ -2349,7 +3195,13 @@
     "model": "ライフ",
     "imageUrl": "/listings/53975d47707beacd889a86035529c5f27c22fb2a2a340311e3c993d39df43598.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7493314729/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7493314729/index.html",
+    "detail": {
+      "part": "mirror",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/1f8a77a94269d6c63dbf3404f3d71ada77dfa8782063c06d3e294ccf5cbd64ff.jpg"
+    }
   },
   {
     "id": "nissan/vanette",
@@ -2365,7 +3217,13 @@
     "model": "Cクラスワゴン",
     "imageUrl": "/listings/481b421a622d332c215e11ae47af3f4482235c4293c3888e69050aeb10811baf.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7461190581/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7461190581/index.html",
+    "detail": {
+      "part": "pillar",
+      "x": 0.5,
+      "y": 0.37,
+      "imageUrl": "/listings/5ebe95cd123276cb50d164d7d61d4fd907926bc043a7ea9a68c5ffe96601c1a2.jpg"
+    }
   },
   {
     "id": "toyota/aqua",
@@ -2381,7 +3239,13 @@
     "model": "ゴルフ",
     "imageUrl": "/listings/d8fb55872af7130dc8aa8f9a5d2aa1456fde8a58efb86d7c0ab0171412963ac5.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7401047373/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7401047373/index.html",
+    "detail": {
+      "part": "taillight",
+      "x": 0.68,
+      "y": 0.5,
+      "imageUrl": "/listings/a5c4d6d932a10e57c5d2b1381c5486014fedb23ea226a90399ee3ed8f4e0e3a0.jpg"
+    }
   },
   {
     "id": "nissan/leaf",
@@ -2397,7 +3261,13 @@
     "model": "911カブリオレ",
     "imageUrl": "/listings/2891b25e63dbd65a0d65911af9829c51fb8d8bc1452619562b43c2785cafd365.jpg",
     "credit": "カーセンサー",
-    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7593667339/index.html"
+    "sourceUrl": "https://www.carsensor.net/usedcar/detail/AU7593667339/index.html",
+    "detail": {
+      "part": "interior",
+      "x": 0.5,
+      "y": 0.5,
+      "imageUrl": "/listings/7d89b99fe8041484073c2196e1e20ef90d59cfaa871bafad00519daad96f641d.jpg"
+    }
   },
   {
     "id": "suzuki/swift",
