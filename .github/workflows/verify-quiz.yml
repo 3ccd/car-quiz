@@ -1,0 +1,39 @@
+name: Check quiz timing
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - run: |
+          node --input-type=module <<'JS'
+          import {registerHooks} from 'node:module';
+          import assert from 'node:assert/strict';
+          import deck from './public/listings/deck.json' with {type:'json'};
+          registerHooks({resolve(s,c,n){return n(/^\.\/\w+$/.test(s)?s+'.ts':s,c)}});
+          const lib=await import('./lib/game.ts');
+          const {REACTIONS,REPLIES}=await import('./lib/types.ts');
+          assert.equal(REACTIONS.length,14);assert.equal(REPLIES.length,4);
+          for(const mode of ['versus','coop']){
+            const questions=lib.makeQuestions(deck,10);
+            let g=lib.startGame(lib.initialState(),{mode,questions,players:[{id:'p'}],now:0});
+            let now=0;
+            for(const [i,q] of questions.entries()){
+              const begin=now+(i?1500:2000);
+              assert(!lib.acceptingAnswers(g,begin-1));assert(lib.acceptingAnswers(g,begin));assert.equal(g.deadline,begin+20000);
+              for(const elapsedMs of [0,2000,5000,10000,19500])for(const [hints,m] of [1,.75,.5,.3].entries()){
+                const base=mode==='versus'?Math.max(300,600-elapsedMs*.03):300;
+                assert.equal(lib.scoreAnswer(q,{...q.car,hints,elapsedMs},mode).points,Math.round(base*m));
+              }
+              g=lib.tick(g,g.deadline,new Set(['p']));now=g.deadline;g=lib.tick(g,now,new Set(['p']));
+            }
+            assert.equal(g.phase,'finished');
+          }
+          JS
