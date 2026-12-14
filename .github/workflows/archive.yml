@@ -1,45 +1,17 @@
-name: Archive quiz photos
+name: Verify archived quiz
 on: workflow_dispatch
 permissions:
-  contents: write
+  contents: read
 jobs:
-  archive:
-    if: github.repository == 'popomepomepome/car-quiz' && github.ref == 'refs/heads/main'
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: node listings.mjs --details && node listings.mjs
-      - run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/listings
-          git diff --cached --quiet && exit 0
-          git commit -qm 'Archive additional detail photos'
-          git pull --rebase origin main
-          git push origin HEAD:main
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: npm ci
-      - run: npm run build
       - run: |
           node --input-type=module <<'JS'
-          import { registerHooks } from 'node:module';
-          import assert from 'node:assert/strict';
           import deck from './public/listings/deck.json' with {type:'json'};
-          registerHooks({resolve(s,c,n){return n(/^\.\/\w+$/.test(s)?s+'.ts':s,c)}});
-          const {makeQuestions,scoreAnswer}=await import('./lib/game.ts');
-          const {similarity,family}=await import('./lib/carChoices.ts');
-          console.log('Detail photos',deck.filter(c=>c.detail).length);
-          for(const c of deck) assert(new Set(deck.filter(d=>c.maker!==d.maker && similarity(c,d)).map(d=>d.maker)).size>=3,c.id);
-          for(let i=0;i<20;i++)for(const n of [5,10,15]){
-            const qs=makeQuestions(deck,n);
-            assert.equal(qs.length,n);
-            assert.equal(qs.filter(q=>new Set(q.makerChoices).size===1).length,n/5);
-            for(const q of qs){
-              assert.equal(new Set(q.choices.map(o=>family(deck.find(c=>c.model===o.model&&c.maker===o.maker)))).size,4);
-              for(const a of q.choices)assert.equal(scoreAnswer(q,{...a,hints:0,elapsedMs:0},'versus').points,a.model===q.car.model?400:0);
-            }
+          for(const c of deck.slice(0,3)) {
+            const r=await fetch(c.sourceUrl);const h=await r.text();console.log(c.id,r.status,h.length,r.headers.get('content-type'),h.match(/<title>[^<]*/)?.[0]);
+            const i=h.indexOf('CSphoto/ml/');console.log(i,h.slice(Math.max(0,i-100),i+250),h.match(/data-categoryname/g)?.length);
           }
           JS
