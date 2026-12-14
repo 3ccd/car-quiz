@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { COOP_ALL_CORRECT_BONUS, correctCount, maxScorePerRound, teamScore } from "@/lib/game";
+import { COOP_ALL_CORRECT_BONUS, correctCount, pointsForCorrect, maxScorePerRound, teamScore } from "@/lib/game";
 import {
   HINT_MULTIPLIERS,
   MAX_HINTS,
   MAX_PLAYERS,
   QUESTION_MS,
-  REACTIONS,
+  REACTIONS, REPLIES, isReply,
   ZOOM_LEVELS,
   type GameState,
   type Mode,
@@ -21,12 +21,24 @@ type Room = ReturnType<typeof useRoom>;
 const MODE_LABEL: Record<Mode, string> = { versus: "対戦", coop: "協力" };
 const PHOTO_LABEL: Record<PhotoMode, string> = { zoom: "ズーム", mosaic: "モザイク" };
 const MOSAIC_WIDTHS = [32, 48, 72] as const;
-const REACTION_LABELS = ["いいね", "拍手", "笑い", "びっくり", "白熱"] as const;
+const REACTION_LABELS = ["いいね", "拍手", "笑い", "びっくり", "白熱","お祝い","ピース","怒り","激怒","力こぶ","絶叫","低評価","不満","笑顔"] as const;
 
 function Reactions({ room }: { room: Room }) {
-  if (room.isSolo || room.players.length < 2) return null;
+  if (room.isSolo) return null;
+  const finished = room.game.phase === "finished";
+  const reactions = Object.values(room.reactions);
   return (
     <div className="reaction-bar">
+      {finished && <>
+        <div className="reply-feed" role="status">
+          {reactions.filter(r => isReply(r.emoji) && r.resultVersion === room.game.version).map(r =>
+            <span key={r.playerId}><small>{r.name}</small> {r.emoji}</span>
+          )}
+        </div>
+        <div className="quick-replies" role="group" aria-label="再戦の相談">
+          {REPLIES.map(text => <button key={text} type="button" onClick={() => room.react(text)}>{text}</button>)}
+        </div>
+      </>}
       <div role="group" aria-label="リアクション" className="reaction-buttons">
         {REACTIONS.map((emoji, index) => (
           <button key={emoji} type="button" aria-label={REACTION_LABELS[index]} onClick={() => room.react(emoji)}>
@@ -35,7 +47,7 @@ function Reactions({ room }: { room: Room }) {
         ))}
       </div>
       <div className="reaction-feed" role="status" aria-live="polite">
-        {Object.values(room.reactions).map(({ playerId, emoji, name, stamp }) => (
+        {reactions.filter(r => !isReply(r.emoji)).map(({ playerId, emoji, name, stamp }) => (
           <span className="flying" key={playerId + stamp} style={{ left: (14 + stamp % 72) + "%" }}><b>{emoji}</b><small>{name}</small></span>
         ))}
       </div>
@@ -210,7 +222,8 @@ function MosaicPhoto({ src, width }: { src: string; width: number }) {
 export function QuestionView({ room }: { room: Room }) {
   const { game, me, players } = room;
   const q = game.questions[game.round];
-  const now = useNow();
+  const now = useNow(50);
+  useEffect(() => { window.scrollTo(0, 0); }, [game.round]);
   const [maker, setMaker] = useState<string | null>(null);
   const [model, setModel] = useState<string | null>(null);
   const [soloHints, setSoloHints] = useState(0);
@@ -231,8 +244,10 @@ export function QuestionView({ room }: { room: Room }) {
   const revealed = game.phase === "reveal";
   const isParticipant = !!me && game.participants.some((p) => p.id === me.id);
   const myAnswer = me ? game.answers[me.id] : undefined;
-  const locked = revealed || !!myAnswer || !isParticipant;
-  const remain = Math.max(0, game.deadline - now);
+  const intro = !revealed && game.deadline - now > QUESTION_MS;
+  const cue = game.deadline - now <= QUESTION_MS + 500 ? "GO!" : game.round === 0 ? "READY" : "NEXT";
+  const locked = intro || now >= game.deadline || revealed || !!myAnswer || !isParticipant;
+  const remain = Math.min(QUESTION_MS, Math.max(0, game.deadline - now));
   const coop = game.mode === "coop";
   const mosaic = game.photoMode === "mosaic";
   // 協力モードではヒントをチームで共有する
@@ -305,6 +320,10 @@ export function QuestionView({ room }: { room: Room }) {
 
   return (
     <>
+      {intro && <div className="round-cue" role="status">
+        <small>第 {game.round + 1} 問 / {game.totalRounds}</small>
+        <strong key={cue}>{cue}</strong>
+      </div>}
       <div className="spread" style={{ marginTop: 12 }}>
         <strong>
           第{game.round + 1}問 / {game.totalRounds}
@@ -338,7 +357,7 @@ export function QuestionView({ room }: { room: Room }) {
         )}
         {!revealed && isParticipant && (
           <div className="hint-bar">
-            <span className="hint-rate">得点 {Math.round(HINT_MULTIPLIERS[hints] * 100)}%</span>
+            {!locked && <span className="hint-rate">今正解なら <b>+{pointsForCorrect(game.mode, QUESTION_MS - remain, hints)}点</b></span>}
             <button className="hint-btn" disabled={!canHint} onClick={applyHint}>
               {hints < MAX_HINTS
                 ? `ヒント：${mosaic ? "鮮明にする" : "縮小する"}（${Math.round(HINT_MULTIPLIERS[hints + 1] * 100)}%）`
@@ -369,7 +388,7 @@ export function QuestionView({ room }: { room: Room }) {
                 type="button"
                 className={choiceClass("model", choice.model)}
                 aria-pressed={pressed}
-                aria-disabled={locked}
+                disabled={locked}
                 onClick={() => {
                   if (!locked) room.answer(choice.maker, choice.model, hints);
                 }}
@@ -538,6 +557,7 @@ function AnswerReview({ game, players, playerId }: { game: GameState; players: P
 export function Finished({ room }: { room: Room }) {
   const { game, players, isHost, me } = room;
   const coop = game.mode === "coop";
+  useEffect(() => { window.scrollTo(0, 0); }, []);
   const sorted = [...game.participants].sort((a, b) => (game.scores[b.id] ?? 0) - (game.scores[a.id] ?? 0));
   const winner = sorted[0];
   const max =
