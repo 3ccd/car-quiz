@@ -35,8 +35,8 @@ function Reactions({ room }: { room: Room }) {
         ))}
       </div>
       <div className="reaction-feed" role="status" aria-live="polite">
-        {Object.values(room.reactions).map(({ playerId, emoji, name }) => (
-          <span className="tag" key={playerId}>{emoji} {name}</span>
+        {Object.values(room.reactions).map(({ playerId, emoji, name, stamp }) => (
+          <span className="flying" key={playerId + stamp} style={{ left: (14 + stamp % 72) + "%" }}><b>{emoji}</b><small>{name}</small></span>
         ))}
       </div>
     </div>
@@ -63,6 +63,7 @@ export function Lobby({ room, code }: { room: Room; code: string }) {
   const { players, isHost, me } = room;
   const [mode, setMode] = useState<Mode>(room.game.mode);
   const [photoMode, setPhotoMode] = useState<PhotoMode>(room.game.photoMode ?? "zoom");
+  const [mono, setMono] = useState(room.game.mono ?? false);
   const [rounds, setRounds] = useState(room.game.totalRounds || 10);
   const [starting, setStarting] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -145,6 +146,7 @@ export function Lobby({ room, code }: { room: Room; code: string }) {
               {photoMode === "mosaic" ? "車全体を粗いモザイクで表示します。ヒントで少しずつ鮮明になります。" : "車の一部を拡大して表示します。ヒントで少しずつ全体が見えます。"}
               得点は 100% → 75% → 50% → 30% と下がります。
             </p>
+            <button className="toggle" aria-pressed={mono} onClick={() => setMono(!mono)}>白黒モード {mono ? "ON" : "OFF"}</button>
             <div className="label">問題数</div>
             <div className="row">
               {ROUND_OPTIONS.map((n) => (
@@ -159,7 +161,7 @@ export function Lobby({ room, code }: { room: Room; code: string }) {
                 disabled={starting}
                 onClick={async () => {
                   setStarting(true);
-                  await room.start(solo ? "versus" : mode, rounds, photoMode);
+                  await room.start(solo ? "versus" : mode, rounds, photoMode, mono);
                   setStarting(false);
                 }}
               >
@@ -308,7 +310,7 @@ export function QuestionView({ room }: { room: Room }) {
           第{game.round + 1}問 / {game.totalRounds}
         </strong>
         <span className="muted small">
-          {MODE_LABEL[game.mode]} ・ {PHOTO_LABEL[game.photoMode ?? "zoom"]}
+          {game.mono && "白黒 ・ "}{MODE_LABEL[game.mode]} ・ {PHOTO_LABEL[game.photoMode ?? "zoom"]}
           {!revealed && ` ・ 残り ${Math.ceil(remain / 1000)}秒`}
         </span>
       </div>
@@ -317,7 +319,7 @@ export function QuestionView({ room }: { room: Room }) {
         <div style={{ width: `${revealed ? 0 : (remain / QUESTION_MS) * 100}%` }} />
       </div>
 
-      <div className="photo catalog-photo round-photo">
+      <div className="photo catalog-photo round-photo" data-mono={game.mono && !revealed}>
         {mosaicWidth !== undefined ? <MosaicPhoto src={photo} width={mosaicWidth} /> : (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -475,8 +477,7 @@ function Scoreboard({
                 {correct !== null && <span className="badge ok">{correct}/{game.totalRounds}問正解</span>}
                 {showRound && r && (
                   <>
-                    <span className={`badge ${r.makerOk ? "ok" : "ng"}`}>メーカー</span>{" "}
-                    <span className={`badge ${r.modelOk ? "ok" : "ng"}`}>車名</span>{" "}
+                    <span className={r.correct ? "badge ok" : "badge ng"}>{r.correct ? "正解" : game.answers[p.id] ? "不正解" : "未回答"}</span>{" "}
                     {r.hints > 0 && <span className="tag">ヒント{r.hints}</span>}{" "}
                     <span className="delta">+{r.points}</span>
                   </>
@@ -513,15 +514,15 @@ function AnswerReview({ game, players, playerId }: { game: GameState; players: P
                 const answer = history[index]?.[player.id];
                 if (!answer) return null;
                 const unanswered = answer.maker === null && answer.model === null;
-                const right = answer.makerOk && answer.modelOk;
+                const right = answer.correct;
                 return (
                   <li key={question.car.id}>
                     <strong>{question.car.maker} {question.car.model}</strong>{" "}
                     <span className={`badge ${right ? "ok" : "ng"}`}>
-                      {right ? "正解" : unanswered ? "未回答" : answer.makerOk ? "車名違い" : answer.modelOk ? "メーカー違い" : "両方違い"}
+                      {right ? "正解" : unanswered ? "未回答" : "不正解"}
                     </span>
                     {!right && !unanswered && (
-                      <div className="muted small">回答：{answer.maker ?? "未選択"} ／ {answer.model ?? "未選択"}</div>
+                      <div className="muted small">回答：{answer.maker ?? "未選択"} {answer.model ?? "未選択"}</div>
                     )}
                   </li>
                 );
@@ -570,7 +571,7 @@ export function Finished({ room }: { room: Room }) {
       <section className="panel row">
         {isHost ? (
           <>
-            <button className="primary" onClick={() => room.start(game.mode, game.totalRounds, game.photoMode)}>
+            <button className="primary" onClick={() => room.start(game.mode, game.totalRounds, game.photoMode, game.mono)}>
               同じ設定でもう一度
             </button>
             <button onClick={room.toLobby}>設定を変える</button>

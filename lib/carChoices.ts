@@ -1,7 +1,5 @@
 import type { Car } from "./types";
 
-// Catalog slugs grouped by body shape and size. Closely related derivatives and
-// visually interchangeable rebadges are left out of the playable deck.
 const groups = [
   ["kei-hatch", "n_wgn n_one life wagon_r alto alto_lapin kei move mira cast opti vivio minica ek_wagon"],
   ["kei-tall", "n_box spacia tanto move_canbus wake ek_space"],
@@ -37,11 +35,35 @@ const shapeBySlug = new Map<string, string>(
   groups.flatMap(([shape, slugs]) => slugs.split(" ").map((slug) => [slug, shape] as const)),
 );
 
+
+const extra: Record<string,string> = {
+  van:"regius_ace townace nv350_caravan bongo_van", minivan:"noah estima_emina delica_space_gear",
+  "luxury-van":"vellfire", "kei-van":"acty every_wagon nv100_clipper clipper_rio atrai atrai_wagon scrum sambar sambar_wgn sambar_van minicab townbox",
+  "kei-hatch":"dayz mira_e_s carol stella pleo", "kei-tall":"roox dayz_roox flair_wagon",
+  "kei-suv":"jimny_sierra", hatch:"demio yaris", "small-mpv":"wish", "suv":"chr raize", "large-suv":"prado cayene_coupe", "coupe":"supra 86", "kei-truck":"titan bongo_track minicab_track",
+  "luxury-sedan":"lexus_gs_hybrid ls_hybrid crown aristo celsior", "small-suv":"mini_crossover mini_paceman",
+  wagon:"mini_clubman", sedan:"s4 camry markx sai", roadster:"911_serise_cabriolet"
+};
+for (const [shape, ids] of Object.entries(extra)) for (const id of ids.split(" ")) shapeBySlug.set(id,shape);
+
+const families = [
+  "regius_ace hiace_van", "liteace_van townace bongo_van vanette delica", "voxy noah", "alphard vellfire",
+  "estima estima_emina", "civic civic_ferio", "acty acty_truck", "every every_wagon nv100_clipper clipper_rio scrum minicab townbox",
+  "jimny jimny_sierra", "caravan nv350_caravan", "dayz ek_wagon", "roox dayz_roox ek_space delica_mini",
+  "hijet_cargo hijet_track atrai atrai_wagon sambar sambar_wgn sambar_van sambar_track", "mira mira_e_s pleo",
+  "move move_canbus stella", "alto alto_lapin carol", "mazda_2 demio", "spacia flair_wagon",
+  "carry minicab_track", "legacy_touring_wgn legacy_b4 outback", "impreza_sport impreza_g4",
+  "lexus_gs lexus_gs_hybrid", "lexus_ls ls_hybrid", "c_class c_class_wgn", "e_class e_class_wgn",
+  "golf golf_variant golf_touran", "passat passat_variant", "3_series 3_series_coupe 3_series_touring",
+  "5_series 5_series_touring", "mni mni_convertible mini_roadstar", "mini_crossover mini_countryman mini_paceman",
+  "a3_sedan a3_sports", "a4 a4_avant s4", "a6 a6_avant", "911_serise 911_serise_cabriolet", "cayene cayene_coupe",
+].map(row=>row.split(" "));
+const slug = (car:Car) => car.id.split("/").at(-1)!;
+export const family = (car:Car) => families.find(group=>group.includes(slug(car)))?.[0] ?? slug(car);
 export function similarity(car: Car, candidate: Car): number {
-  if (candidate.maker === car.maker || candidate.model === car.model) return 0;
-  const shape = shapeBySlug.get(car.id.split("/").at(-1) ?? "");
-  const otherShape = shapeBySlug.get(candidate.id.split("/").at(-1) ?? "");
-  if (!shape || !otherShape) return 0;
-  if (shape === otherShape) return 2;
-  return relatedShapes.some((set) => set.includes(shape) && set.includes(otherShape)) ? 1 : 0;
+  if (family(car) === family(candidate) || candidate.model === car.model) return 0;
+  const a = shapeBySlug.get(slug(car)), b = shapeBySlug.get(slug(candidate));
+  if (!a || !b) return 0;
+  if (a === b) return 2;
+  return relatedShapes.some(set=>set.includes(a) && set.includes(b)) ? 1 : 0;
 }

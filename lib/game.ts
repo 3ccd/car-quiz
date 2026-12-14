@@ -13,10 +13,9 @@ import {
   type RoundResult,
 } from "./types";
 import { fallbackCrops } from "./photos";
-import { similarity } from "./carChoices";
+import { family, similarity } from "./carChoices";
 
-export const MAKER_POINTS = 100;
-export const MODEL_POINTS = 200;
+export const CORRECT_POINTS = 300;
 export const SPEED_BONUS_MAX = 100;
 export const COOP_ALL_CORRECT_BONUS = 100;
 
@@ -31,33 +30,34 @@ export function shuffle<T>(items: readonly T[]): T[] {
 
 export function makeQuestions(cars: Car[], rounds: number): Question[] {
   if (rounds < 1) return [];
+
+  const pool = shuffle([...new Map(shuffle(cars).map(c => [c.id, c])).values()]);
   const questions: Question[] = [];
-  for (const car of shuffle(cars)) {
-    const options = [car];
-    const candidates = shuffle(cars)
-      .map((candidate) => ({ candidate, score: similarity(car, candidate) }))
-      .filter(({ score }) => score > 0)
-      .sort((a, b) => b.score - a.score);
-    for (const { candidate } of candidates) {
-      if (options.some((option) => option.maker === candidate.maker || option.model === candidate.model)) continue;
-      options.push(candidate);
-      if (options.length === 4) break;
+  const used = new Set<string>();
+  for (const same of [true, false]) {
+    const limit = same ? Math.floor(rounds / 5) : rounds;
+    for (const car of pool) {
+      if (questions.length >= limit) break;
+      if (used.has(family(car))) continue;
+      const options = [car];
+      const candidates = shuffle(pool)
+        .filter(c => (c.maker === car.maker) === same)
+        .map(candidate => ({ candidate, score: similarity(car, candidate) }))
+        .filter(row => row.score > 0).sort((a,b) => b.score - a.score);
+      for (const { candidate } of candidates) {
+        if (options.some(o => family(o) === family(candidate) || (!same && o.maker === candidate.maker))) continue;
+        options.push(candidate);
+        if (options.length === 4) break;
+      }
+      if (options.length < 4) continue;
+      used.add(family(car));
+      const crop = car.detail ?? shuffle(fallbackCrops(car.imageUrl))[0];
+      const choices = shuffle(options.map(({maker,model}) => ({maker,model})));
+      questions.push({ car, crop, choices, focusX: crop.x, focusY: crop.y,
+        makerChoices: choices.map(c => c.maker), modelChoices: choices.map(c => c.model) });
     }
-    if (options.length !== 4) continue;
-    const [crop] = shuffle(fallbackCrops(car.imageUrl));
-    const choices = shuffle(options.map(({ maker, model }) => ({ maker, model })));
-    questions.push({
-      car,
-      crop,
-      choices,
-      makerChoices: shuffle(options.map((option) => option.maker)),
-      modelChoices: shuffle(options.map((option) => option.model)),
-      focusX: crop.x,
-      focusY: crop.y,
-    });
-    if (questions.length >= rounds) break;
   }
-  return questions;
+  return shuffle(questions);
 }
 
 export function initialState(): GameState {
@@ -83,13 +83,14 @@ export function initialState(): GameState {
 
 export function startGame(
   prev: GameState,
-  opts: { mode: Mode; photoMode?: PhotoMode; questions: Question[]; players: Player[]; now: number },
+  opts: { mode: Mode; photoMode?: PhotoMode; mono?: boolean; questions: Question[]; players: Player[]; now: number },
 ): GameState {
   const { questions } = opts;
   return {
     ...initialState(),
     phase: "question",
     mode: opts.mode,
+    mono: opts.mono,
     photoMode: opts.photoMode ?? "zoom",
     totalRounds: questions.length,
     questions,
@@ -101,15 +102,14 @@ export function startGame(
 }
 
 export function scoreAnswer(q: Question, a: Answer | undefined, mode: Mode): RoundResult {
-  const makerOk = !!a && a.maker === q.car.maker;
-  const modelOk = !!a && a.model === q.car.model;
+  const correct = !!a && a.maker === q.car.maker && a.model === q.car.model;
   const hints = clampHints(a?.hints ?? 0);
-  let points = (makerOk ? MAKER_POINTS : 0) + (modelOk ? MODEL_POINTS : 0);
-  if (mode === "versus" && makerOk && modelOk && a) {
+  let points = correct ? CORRECT_POINTS : 0;
+  if (mode === "versus" && correct && a) {
     const remain = Math.max(0, QUESTION_MS - a.elapsedMs);
     points += Math.round((SPEED_BONUS_MAX * remain) / QUESTION_MS);
   }
-  return { makerOk, modelOk, hints, points: Math.round(points * HINT_MULTIPLIERS[hints]) };
+  return { correct, hints, points: Math.round(points * HINT_MULTIPLIERS[hints]) };
 }
 
 export function clampHints(n: number): number {
@@ -152,7 +152,7 @@ function reveal(s: GameState, now: number, activeIds: Set<string>): GameState {
   let coopBonus = s.coopBonus;
   if (s.mode === "coop") {
     const active = s.participants.filter((p) => activeIds.has(p.id));
-    if (active.length > 0 && active.every((p) => results[p.id].makerOk && results[p.id].modelOk)) {
+    if (active.length > 0 && active.every((p) => results[p.id].correct)) {
       coopBonus += COOP_ALL_CORRECT_BONUS;
     }
   }
@@ -200,13 +200,13 @@ export function tick(s: GameState, now: number, activeIds: Set<string>): GameSta
 }
 
 export function backToLobby(s: GameState): GameState {
-  return { ...initialState(), mode: s.mode, photoMode: s.photoMode, totalRounds: s.totalRounds, version: s.version + 1 };
+  return { ...initialState(), mode: s.mode, mono: s.mono, photoMode: s.photoMode, totalRounds: s.totalRounds, version: s.version + 1 };
 }
 
 export function correctCount(game: GameState, playerId: string): number | null {
   const rounds = Object.values(game.review ?? {});
   if (rounds.length !== game.totalRounds) return null;
-  return rounds.filter((round) => round[playerId]?.makerOk && round[playerId]?.modelOk).length;
+  return rounds.filter((round) => round[playerId]?.correct).length;
 }
 
 export function teamScore(s: GameState): number {
@@ -214,7 +214,7 @@ export function teamScore(s: GameState): number {
 }
 
 export function maxScorePerRound(mode: Mode): number {
-  return MAKER_POINTS + MODEL_POINTS + (mode === "versus" ? SPEED_BONUS_MAX : 0);
+  return CORRECT_POINTS + (mode === "versus" ? SPEED_BONUS_MAX : 0);
 }
 
 const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";

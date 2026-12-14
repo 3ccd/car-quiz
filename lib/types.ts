@@ -8,6 +8,7 @@ export type Crop = {
 };
 
 export type Car = {
+  detail?: Crop;
   id: string;
   maker: string;
   model: string;
@@ -50,8 +51,7 @@ export type Answer = {
 };
 
 export type RoundResult = {
-  makerOk: boolean;
-  modelOk: boolean;
+  correct: boolean;
   points: number;
   hints: number;
 };
@@ -66,6 +66,7 @@ export type ReviewedAnswer = RoundResult & {
 export type GameState = {
   phase: Phase;
   mode: Mode;
+  mono?: boolean;
   photoMode?: PhotoMode;
   totalRounds: number;
   round: number; // 0始まり

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
-import { chooseCatalogCrop, loadCars } from "./cars";
+import { loadCars } from "./cars";
 import { addTeamHint, backToLobby, initialState, makeQuestions, startGame, submitAnswer, tick, updateSelection } from "./game";
 import { roomMembers } from "./players";
 import { getSupabase } from "./supabase";
@@ -17,7 +17,7 @@ type AnswerPayload = { playerId: string; answer: Answer };
 type HintPayload = { playerId: string };
 type SelectPayload = { playerId: string; maker: string | null; model: string | null };
 type ReactionPayload = { playerId: string; emoji: Reaction };
-type VisibleReaction = ReactionPayload & { name: string };
+type VisibleReaction = ReactionPayload & { name: string; stamp: number };
 
 export function useRoom(code: string, me: Player) {
   const isSolo = code === SOLO_CODE;
@@ -45,7 +45,7 @@ export function useRoom(code: string, me: Player) {
     const active = reactionTimers.current.get(player.id);
     if (active && now - active.receivedAt < 650) return false;
     if (active) clearTimeout(active.timer);
-    setReactions((current) => ({ ...current, [player.id]: { ...payload, name: player.name } }));
+    setReactions((current) => ({ ...current, [player.id]: { ...payload, stamp: now, name: player.name } }));
     const timer = setTimeout(() => {
       reactionTimers.current.delete(player.id);
       setReactions(({ [player.id]: expired, ...remaining }) => remaining);
@@ -192,7 +192,7 @@ export function useRoom(code: string, me: Player) {
   }, [isHost, commit]);
 
   const start = useCallback(
-    async (mode: Mode, rounds: number, photoMode: PhotoMode = "zoom") => {
+    async (mode: Mode, rounds: number, photoMode: PhotoMode = "zoom", mono = false) => {
       if (!isHostRef.current || startingRef.current) return;
       startingRef.current = true;
       setError(null);
@@ -207,12 +207,12 @@ export function useRoom(code: string, me: Player) {
           setError("似た車種で4択を作れる問題がありません。");
           return;
         }
-        const questions = photoMode === "mosaic" ? deck : await Promise.all(deck.map(chooseCatalogCrop));
+        const questions = deck;
         if (!isHostRef.current) return;
         commit(
           startGame(gameRef.current, {
             mode,
-            photoMode,
+            photoMode, mono,
             questions,
             players: playersRef.current,
             now: Date.now(),
