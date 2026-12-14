@@ -97,9 +97,9 @@ async function addDetails(deck) {
       try {
         const html=await (await download(row.sourceUrl)).text();
         const options=[];
-        for(const [tag,url] of html.matchAll(/<a\b[^>]*data-photo="(https:\/\/ccsrpcml\.carsensor\.net\/CSphoto\/ml\/\d+\/\d+\/\w+\/\w+\.jpg)"[^>]*>/gi)) {
-          const label=tag.match(/data-categoryname="([^"]*)"/)?.[1] ?? "";
-          const caption=tag.match(/data-caption="([^"]*)"/)?.[1] ?? "";
+        for(const [tag,url] of html.matchAll(/<a\b[^>]*data-photo=['"](https:\/\/ccsrpcml\.carsensor\.net\/CSphoto\/ml\/\d+\/\d+\/\w+\/\w+\.jpg)['"][^>]*>/gi)) {
+          const label=tag.match(/data-categoryname=['"]([^'"]*)['"]/)?.[1] ?? "";
+          const caption=tag.match(/data-caption=['"]([^'"]*)['"]/)?.[1] ?? "";
           let part, x=0.5,y=0.5;
           if (/インパネ全体|ダッシュボード|コックピット/.test(label+caption)) part="interior";
           else if (/テールランプ|テールライト/.test(label+caption)) part="taillight";
