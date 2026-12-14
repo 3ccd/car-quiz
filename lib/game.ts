@@ -16,7 +16,18 @@ import { fallbackCrops } from "./photos";
 import { family, similarity } from "./carChoices";
 
 export const CORRECT_POINTS = 300;
-export const SPEED_BONUS_MAX = 100;
+export const SPEED_BONUS_MAX = 300;
+const BONUS_WINDOW_MS = 10_000;
+
+export function pointsForCorrect(mode: Mode, elapsedMs: number, hints: number) {
+  const elapsed = Number.isFinite(elapsedMs) ? Math.max(0, elapsedMs) : BONUS_WINDOW_MS;
+  const fraction = mode === "versus" ? Math.max(0, 1 - elapsed / BONUS_WINDOW_MS) : 0;
+  return Math.round((CORRECT_POINTS + SPEED_BONUS_MAX * fraction) * HINT_MULTIPLIERS[clampHints(hints)]);
+}
+
+export function acceptingAnswers(s: GameState, now = Date.now()) {
+  return s.phase === "question" && now >= s.deadline - QUESTION_MS && now < s.deadline;
+}
 export const COOP_ALL_CORRECT_BONUS = 100;
 
 export function shuffle<T>(items: readonly T[]): T[] {
@@ -96,20 +107,15 @@ export function startGame(
     questions,
     participants: opts.players,
     scores: Object.fromEntries(opts.players.map((p) => [p.id, 0])),
-    deadline: opts.now + QUESTION_MS,
+    deadline: opts.now + 2_000 + QUESTION_MS,
     version: prev.version + 1,
   };
 }
 
 export function scoreAnswer(q: Question, a: Answer | undefined, mode: Mode): RoundResult {
-  const correct = !!a && a.maker === q.car.maker && a.model === q.car.model;
+  const correct = a !== undefined && a.maker === q.car.maker && a.model === q.car.model;
   const hints = clampHints(a?.hints ?? 0);
-  let points = correct ? CORRECT_POINTS : 0;
-  if (mode === "versus" && correct && a) {
-    const remain = Math.max(0, QUESTION_MS - a.elapsedMs);
-    points += Math.round((SPEED_BONUS_MAX * remain) / QUESTION_MS);
-  }
-  return { correct, hints, points: Math.round(points * HINT_MULTIPLIERS[hints]) };
+  return { correct, hints, points: correct ? pointsForCorrect(mode, a.elapsedMs, hints) : 0 };
 }
 
 export function clampHints(n: number): number {
@@ -192,7 +198,7 @@ export function tick(s: GameState, now: number, activeIds: Set<string>): GameSta
       selections: {},
       results: {},
       teamHints: 0,
-      deadline: now + QUESTION_MS,
+      deadline: now + 1_500 + QUESTION_MS,
       version: s.version + 1,
     };
   }
