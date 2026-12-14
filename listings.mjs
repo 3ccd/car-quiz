@@ -23,6 +23,7 @@ if(saved) {
     if(!url.includes(createHash("sha256").update(bytes).digest("hex"))) throw Error("Damaged photo: "+url);
   }
   console.log("Verified 300 archived listings. No external requests needed.");
+  if (process.argv.includes("--details")) await addDetails(deck);
   process.exit(0);
 }
 const files = new Set();
@@ -80,29 +81,48 @@ for (let i=extra.length-1;i>0;i--) {
 deck.push(...extra.slice(0,300-deck.length));
 console.log("Carsensor listings",bank.length,"models",deck.length,"photos");
 if (bank.length!==200 || deck.length!==300) throw Error("Incomplete Carsensor deck: check inventory and listing markup before publishing");
-// Save an optional second view for close-ups. Keep the primary photo for the reveal.
-const queue = deck.filter((_,i)=>i%3===0);
-await Promise.all(Array.from({length:3},async()=>{
-  while(queue.length) {
-    const row=queue.shift();
-    try {
-      const html=await (await download(row.sourceUrl)).text();
-      for(const [tag,path] of html.matchAll(/<a\b[^>]*data-photo="(?:https:)?(\/\/ccsrpcma\.carsensor\.net\/CSphoto\/bkkn\/\d+\/\d+\/\w+\/\w+L\.JPG)"[^>]*>/gi)) {
-        const caption=tag.match(/data-caption="([^"]*)"/)?.[1] ?? "";
-        const part=/インパネ|ダッシュボード|運転席まわり|コックピット/.test(caption)?"interior":
-          /テールランプ|テールライト/.test(caption)?"taillight":null;
-        if (!part || tag.includes('data-no="0"')) continue;
-        const bytes=Buffer.from(await (await download("https:"+path)).arrayBuffer());
-        if(bytes.length<4096 || bytes.readUInt16BE(0)!==0xffd8) continue;
-        const file=createHash("sha256").update(bytes).digest("hex")+".jpg";
-        await writeFile(out+"/"+file,bytes);
-        row.detail={part,x:0.5,y:0.5,imageUrl:"/listings/"+file};
-        break;
-      }
-    } catch { /* Primary photo remains playable. */ }
-    await pause(300);
-  }
-}));
 const active=new Set(deck.flatMap(c=>[c.imageUrl,c.detail?.imageUrl]));
 for(const file of files) if(!active.has("/listings/"+file)) await unlink(out+"/"+file);
 await writeFile(out+"/deck.json",JSON.stringify(deck,null,2));
+
+await addDetails(deck);
+
+async function addDetails(deck) {
+  const queue = deck.filter((c,i)=>i%2===0 && !c.detail);
+  const parts = ["interior","taillight","mirror","headlight","pillar"];
+  const counts = Object.fromEntries(parts.map(p=>[p,0]));
+  await Promise.all(Array.from({length:3},async()=>{
+    while(queue.length) {
+      const row=queue.shift();
+      try {
+        const html=await (await download(row.sourceUrl)).text();
+        const options=[];
+        for(const [tag,url] of html.matchAll(/<a\b[^>]*data-photo="(https:\/\/ccsrpcml\.carsensor\.net\/CSphoto\/ml\/\d+\/\d+\/\w+\/\w+\.jpg)"[^>]*>/gi)) {
+          const label=tag.match(/data-categoryname="([^"]*)"/)?.[1] ?? "";
+          const caption=tag.match(/data-caption="([^"]*)"/)?.[1] ?? "";
+          let part, x=0.5,y=0.5;
+          if (/インパネ全体|ダッシュボード|コックピット/.test(label+caption)) part="interior";
+          else if (/テールランプ|テールライト/.test(label+caption)) part="taillight";
+          else if (/^(左斜後|右斜後|後)$/.test(label)) {part="taillight";x=label==="右斜後"?0.68:0.32;}
+          else if (label==="ミラー") part="mirror";
+          else if (/ヘッドライト|ヘッドランプ/.test(label)) part="headlight";
+          else if (/^[左右]$/.test(label)) {part="pillar";y=0.37;}
+          if (part) options.push({url,part,x,y});
+        }
+        options.sort((a,b)=>counts[a.part]-counts[b.part]);
+        for(const {url,part,x,y} of options.slice(0,3)) {
+          const bytes=Buffer.from(await (await download(url)).arrayBuffer());
+          if(bytes.length<4096 || bytes.readUInt16BE(0)!==0xffd8) continue;
+          const file=createHash("sha256").update(bytes).digest("hex")+".jpg";
+          await writeFile(out+"/"+file,bytes);
+          row.detail={part,x,y,imageUrl:"/listings/"+file};
+          counts[part]++;
+          break;
+        }
+      } catch { /* Keep the archived exterior view. */ }
+      await pause(350);
+    }
+  }));
+  console.log("Saved details",counts);
+  await writeFile(out+"/deck.json",JSON.stringify(deck,null,2));
+}
