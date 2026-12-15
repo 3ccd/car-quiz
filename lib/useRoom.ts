@@ -3,20 +3,20 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { loadCars } from "./cars";
-import { addTeamHint, backToLobby, initialState, makeQuestions, startGame, submitAnswer, tick, updateSelection } from "./game";
+import { acceptingAnswers, addTeamHint, backToLobby, initialState, makeQuestions, startGame, submitAnswer, tick, updateSelection } from "./game";
 import { roomMembers } from "./players";
 import { getSupabase } from "./supabase";
-import { QUESTION_MS, REACTIONS, type Answer, type GameState, type Mode, type PhotoMode, type Player, type Reaction } from "./types";
+import { QUESTION_MS, REACTIONS, isReply, type Answer, type GameState, type Mode, type PhotoMode, type Player, type Reaction } from "./types";
 
 export type RoomStatus = "connecting" | "ready" | "full" | "error" | "no-supabase";
 
 export const SOLO_CODE = "solo";
 
 type StatePayload = { state: Omit<GameState, "deadline">; remainingMs: number };
-type AnswerPayload = { playerId: string; answer: Answer };
-type HintPayload = { playerId: string };
+type AnswerPayload = { round: number; playerId: string; answer: Answer };
+type HintPayload = { round: number; playerId: string };
 type SelectPayload = { playerId: string; maker: string | null; model: string | null };
-type ReactionPayload = { playerId: string; emoji: Reaction };
+type ReactionPayload = { playerId: string; emoji: Reaction; resultVersion?: number };
 type VisibleReaction = ReactionPayload & { name: string; stamp: number };
 
 export function useRoom(code: string, me: Player) {
@@ -32,31 +32,39 @@ export function useRoom(code: string, me: Player) {
   const channelRef = useRef<RealtimeChannel | null>(null);
   const playersRef = useRef<Player[]>([]);
   const startingRef = useRef(false);
+  const blockAnswerUntil = useRef(0);
   const reactionTimers = useRef(new Map<string, { receivedAt: number; timer: ReturnType<typeof setTimeout> }>());
   const isHost = players[0]?.id === me.id;
   const isHostRef = useRef(isHost);
   isHostRef.current = isHost;
 
   const displayReaction = useCallback((payload: ReactionPayload | undefined) => {
-    if (!payload || !REACTIONS.includes(payload.emoji)) return false;
+    if (!payload) return false;
+    const reply = isReply(payload.emoji);
+    if (reply) {
+      if (gameRef.current.phase !== "finished" || payload.resultVersion !== gameRef.current.version) return false;
+    } else if (!REACTIONS.some(value => value === payload.emoji)) return false;
     const player = playersRef.current.find((member) => member.id === payload.playerId);
     if (!player) return false;
     const now = Date.now();
-    const active = reactionTimers.current.get(player.id);
-    if (active && now - active.receivedAt < 650) return false;
+    const key = reply ? "reply:" + player.id : player.id;
+    const active = reactionTimers.current.get(key);
+    if (active && now - active.receivedAt < 180) return false;
     if (active) clearTimeout(active.timer);
-    setReactions((current) => ({ ...current, [player.id]: { ...payload, stamp: now, name: player.name } }));
+    setReactions((current) => ({ ...current, [key]: { ...payload, stamp: now, name: player.name } }));
     const timer = setTimeout(() => {
-      reactionTimers.current.delete(player.id);
-      setReactions(({ [player.id]: expired, ...remaining }) => remaining);
-    }, 3_000);
-    reactionTimers.current.set(player.id, { receivedAt: now, timer });
+      reactionTimers.current.delete(key);
+      setReactions(({ [key]: expired, ...remaining }) => remaining);
+    }, reply ? 8_000 : 3_000);
+    reactionTimers.current.set(key, { receivedAt: now, timer });
     return true;
   }, []);
 
   const react = useCallback((emoji: Reaction) => {
     const channel = channelRef.current;
+    blockAnswerUntil.current = Date.now() + 350;
     const payload: ReactionPayload = { playerId: me.id, emoji };
+    if (isReply(emoji)) payload.resultVersion = gameRef.current.version;
     if (channel && displayReaction(payload)) {
       void channel.send({ type: "broadcast", event: "reaction", payload });
     }
@@ -139,11 +147,13 @@ export function useRoom(code: string, me: Player) {
       .on("broadcast", { event: "answer" }, ({ payload }) => {
         if (!isHostRef.current) return;
         const p = payload as AnswerPayload;
+        if (!acceptingAnswers(gameRef.current) || p.round !== gameRef.current.round) return;
         commit(submitAnswer(gameRef.current, p.playerId, p.answer));
       })
       .on("broadcast", { event: "hint" }, ({ payload }) => {
         if (!isHostRef.current) return;
-        commit(addTeamHint(gameRef.current, (payload as HintPayload).playerId));
+        const hint = payload as HintPayload;
+        if (acceptingAnswers(gameRef.current) && hint.round === gameRef.current.round) commit(addTeamHint(gameRef.current, hint.playerId));
       })
       .on("broadcast", { event: "select" }, ({ payload }) => {
         if (!isHostRef.current) return;
@@ -231,6 +241,7 @@ export function useRoom(code: string, me: Player) {
     (maker: string | null, model: string | null, hints: number) => {
       if (!me) return;
       const g = gameRef.current;
+      if (!acceptingAnswers(g) || Date.now() < blockAnswerUntil.current) return;
       const elapsedMs = Math.min(QUESTION_MS, Math.max(0, QUESTION_MS - (g.deadline - Date.now())));
       const a: Answer = { maker, model, elapsedMs, hints };
       if (isHostRef.current) commit(submitAnswer(g, me.id, a));
@@ -238,7 +249,7 @@ export function useRoom(code: string, me: Player) {
         void channelRef.current?.send({
           type: "broadcast",
           event: "answer",
-          payload: { playerId: me.id, answer: a } satisfies AnswerPayload,
+          payload: { playerId: me.id, round: g.round, answer: a } satisfies AnswerPayload,
         });
     },
     [me, commit],
@@ -246,7 +257,7 @@ export function useRoom(code: string, me: Player) {
 
   const select = useCallback(
     (maker: string | null, model: string | null) => {
-      if (!me || gameRef.current.mode !== "coop") return;
+      if (!me || !acceptingAnswers(gameRef.current) || gameRef.current.mode !== "coop") return;
       if (isHostRef.current) commit(updateSelection(gameRef.current, me.id, { maker, model }));
       else
         void channelRef.current?.send({
@@ -266,7 +277,7 @@ export function useRoom(code: string, me: Player) {
       void channelRef.current?.send({
         type: "broadcast",
         event: "hint",
-        payload: { playerId: me.id } satisfies HintPayload,
+        payload: { playerId: me.id, round: gameRef.current.round } satisfies HintPayload,
       });
   }, [me, commit]);
 

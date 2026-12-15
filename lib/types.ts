@@ -32,8 +32,10 @@ export type Question = {
 
 export type Mode = "versus" | "coop";
 export type PhotoMode = "zoom" | "mosaic";
-export const REACTIONS = ["👍", "👏", "😂", "😮", "🔥"] as const;
-export type Reaction = (typeof REACTIONS)[number];
+export const REACTIONS = ["👍","👏","😂","😮","🔥","🎉","✌","😠","🤬","💪","😱","👎️","😒","😁"] as const;
+export const REPLIES = ["もっかいやる？","次で最後にしよう","Yes","No"] as const;
+export type Reaction = (typeof REACTIONS)[number] | (typeof REPLIES)[number];
+export const isReply = (value: Reaction) => REPLIES.some(reply => reply === value);
 
 export type Player = {
   id: string;

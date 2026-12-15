@@ -453,3 +453,52 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .flying { animation: none; bottom: 45%; transform: translateX(-50%); }
 }
+
+/* Keep the touch targets stationary across the lobby, countdown and results. */
+.container:has(.reaction-bar) {
+  padding-bottom: calc(132px + env(safe-area-inset-bottom));
+}
+.container:has(.quick-replies) { padding-bottom: calc(232px + env(safe-area-inset-bottom)); }
+.reaction-bar {
+  position: fixed; inset: auto 0 0; z-index: 120;
+  margin: auto; max-width: 760px; display: grid; gap: 6px;
+  padding: 7px 6px calc(8px + env(safe-area-inset-bottom));
+  background: #151820; border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 24px #0003; user-select: none; -webkit-user-select: none;
+}
+.reaction-buttons, .quick-replies {
+  display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 3px;
+}
+.reaction-bar button { min-width: 0; min-height: 44px; touch-action: manipulation; padding: 2px; }
+.reaction-buttons button { font-size: 24px; background: transparent; border: 0; }
+.reaction-bar button:active { background: #444d61; }
+.quick-replies { grid-template-columns: 1fr 1fr; font-size: clamp(12px,3.6vw,15px); }
+.quick-replies button:nth-child(3) { color: #75efb6; }
+.quick-replies button:nth-child(4) { color: #ff9088; }
+.reply-feed {
+  position: absolute; bottom: calc(100% + 6px); right: 10px; display: grid;
+  justify-items: end; gap: 4px; pointer-events: none;
+}
+.reply-feed span { padding: 7px 14px; background: #263146; border: 1px solid #465875; border-radius: 20px; box-shadow: 0 3px 14px #0005; }
+.reply-feed small { color: #abcafe; margin-right: 5px; }
+.flying { bottom: calc(100px + env(safe-area-inset-bottom)); }
+.round-cue {
+  position: fixed; inset: 0; z-index: 90; display: grid; place-content: center;
+  justify-items: center; gap: 12px; background: radial-gradient(ellipse,#213044,#0f1115 74%);
+}
+.container:has(.reaction-bar) .round-cue { padding-bottom: 110px; }
+.round-cue small { letter-spacing: .15em; color: #c5d2df; }
+.round-cue strong { font: italic 950 clamp(64px,17vw,112px)/1.1 system-ui; color: #76ffd4; letter-spacing: -.05em; }
+@media (prefers-reduced-motion: no-preference) {
+  .round-cue strong { animation: cue-in .22s ease-out; }
+  @keyframes cue-in { from { opacity: 0; transform: scale(.78); } }
+}
+.hint-rate { color: white; white-space: nowrap; background: #10131be6; }
+.hint-rate b { color: #76ffd4; font-size: 1.12rem; }
+.paired-choices button:disabled { opacity: 1; }
+@media(max-width:600px), (max-height:720px) {
+  .container:has(.reaction-bar) .round-photo { max-height: clamp(138px,calc(100svh - 386px),42svh); }
+  .hint-bar { gap: 3px; left: 4px; right: 4px; }
+  .hint-rate,.hint-btn { font-size: clamp(11px,3.1vw,14px); padding: 6px; }
+  .hint-rate b { font-size: 1rem; }
+}
